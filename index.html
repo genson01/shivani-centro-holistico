@@ -51,9 +51,80 @@
 
   <!-- tabindex="-1": permite que el link "Saltar al contenido" mueva el foco acá -->
   <main id="contenido" tabindex="-1">
-    <!-- 2. HERO ............... parte 2 -->
-    <!-- 3. MODALIDADES ........ parte 2 -->
-    <!-- 4. CONSTELACIONES ..... parte 2 -->
+    <!-- 2. HERO -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-texto">
+        <!-- hgroup: agrupa el título con su frase. El h1 lleva la búsqueda (qué + dónde)
+             y la frase emocional va como párrafo, sin competir como otro título. -->
+        <hgroup>
+          <p class="hero-antetitulo">Un espacio para volver a vos</p>
+          <h1 id="hero-titulo">Terapias holísticas en Tandil y online</h1>
+        </hgroup>
+        <!-- TEXTO PROVISORIO: lo define Viviana -->
+        <p class="hero-bajada">
+          Soy Viviana. Te acompaño en sesiones individuales, talleres y cursos
+          para que reconectes con tu energía y tu bienestar.
+        </p>
+        <div class="hero-acciones">
+          <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+            Pedir turno por WhatsApp
+          </a>
+          <a class="boton boton-secundario" href="terapias.html">Ver terapias</a>
+        </div>
+      </div>
+
+      <!-- srcset + sizes: el navegador elige la versión según el ancho de pantalla.
+           Un celular baja la de 800 (98 KB) en lugar de la de 1600 (329 KB).
+           width/height: reservan el espacio antes de que cargue y así el texto no "salta".
+           Es la imagen principal: sin lazy y con prioridad alta. -->
+      <img class="hero-imagen"
+           src="assets/img/espacio-salon-800.jpg"
+           srcset="assets/img/espacio-salon-800.jpg 800w,
+                   assets/img/espacio-salon-1600.jpg 1600w"
+           sizes="(min-width: 900px) 50vw, 100vw"
+           width="1600" height="1200"
+           fetchpriority="high"
+           alt="Salón del centro con asientos de meditación en ronda alrededor de una pirámide">
+    </section>
+
+    <!-- 3. MODALIDADES -->
+    <section class="modalidades" aria-labelledby="modalidades-titulo">
+      <!-- Toda sección necesita un título. Este se oculta visualmente con CSS,
+           pero los lectores de pantalla lo leen. -->
+      <h2 id="modalidades-titulo" class="solo-lectores">Modalidades de atención</h2>
+      <ul>
+        <li>
+          <h3>Presencial en Tandil</h3>
+          <p>En mi espacio, un ambiente pensado para tu calma.</p>
+        </li>
+        <li>
+          <h3>Online por videollamada</h3>
+          <p>Desde donde estés, con la misma presencia y cuidado.</p>
+        </li>
+        <li>
+          <h3>Cursos con certificado</h3>
+          <p>Formaciones con certificado de Shivani Centro Holístico.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. DESTACADO: CONSTELACIONES -->
+    <section class="destacado" aria-labelledby="constelaciones-titulo">
+      <p class="etiqueta">La más elegida</p>
+      <h2 id="constelaciones-titulo">Constelaciones familiares</h2>
+      <!-- TEXTO PROVISORIO: lo define Viviana -->
+      <p>
+        Una mirada a tu historia familiar para comprender patrones que se repiten
+        en tus vínculos, tus emociones y tu vida, y empezar a liberarlos.
+      </p>
+      <div class="destacado-acciones">
+        <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20consultar%20por%20Constelaciones%20familiares." target="_blank" rel="noopener">
+          Consultar por WhatsApp
+        </a>
+        <a class="boton boton-secundario" href="terapias.html#constelaciones">Más información</a>
+      </div>
+    </section>
+
     <!-- 5. CATEGORÍAS ......... parte 3 -->
     <!-- 6. FORMACIONES ........ parte 3 -->
     <!-- 7. SOBRE VIVIANA ...... parte 3 -->
