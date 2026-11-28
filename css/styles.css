@@ -892,15 +892,37 @@ a:hover {
   outline-color: var(--color-claro-sobre-oscuro);
 }
 
-/* Marco fino POR DENTRO de la foto (outline con offset negativo):
-   otra variante del marco del hero, sin repetir el mismo recurso */
+/* Foto CIRCULAR: el recorte coincide con el disco donde están los muñecos,
+   así desaparece el fondo turquesa de la mesa. El círculo es la forma de la
+   "ronda" (la idea de sistema) y no repite el arco del hero. */
+.constelaciones-visual {
+  position: relative;
+  width: min(80%, 26rem);
+  justify-self: center;
+}
+
+/* Anillo exterior fino, como una órbita alrededor de la foto */
+.constelaciones-visual::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+  border: 1px solid rgb(217 188 140 / 0.3);
+  border-radius: 50%;
+}
+
 .constelaciones-visual img {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 50%;
   filter: var(--filtro-foto);
-  outline: 1px solid rgb(217 188 140 / 0.55);
-  outline-offset: -1rem;
+  /* Borde difuminado: la máscara es opaca en el centro y transparente en el borde.
+     La foto "se funde" con el cacao en el último tramo del círculo, y ahí
+     desaparecen los restos del fondo turquesa que asoman detrás de las cabezas.
+     closest-side: el 100% del degradé coincide con el borde del círculo. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 
 @media (min-width: 56.25rem) {
@@ -908,5 +930,188 @@ a:hover {
     grid-template-columns: 5fr 6fr;
     align-items: center;
     gap: var(--espacio-24);
+  }
+}
+
+
+/* 14. TERAPIAS: ÍNDICE DESPLEGABLE --------------------------------
+   Filas finas separadas por líneas, como el índice de una revista.
+   Cerradas muestran solo número y nombre; el detalle aparece si se pide. */
+.terapias {
+  display: grid;
+  gap: var(--espacio-12);
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+}
+
+.terapias h2 {
+  margin-bottom: var(--espacio-6);
+}
+
+.indice {
+  border-top: 1px solid rgb(166 134 96 / 0.4);
+}
+
+.indice-item {
+  border-bottom: 1px solid rgb(166 134 96 / 0.4);
+}
+
+.indice-item summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-6);
+  padding-block: var(--espacio-6);
+  list-style: none; /* saca el triángulo por defecto (Firefox / Chrome) */
+  cursor: pointer;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  transition: color 0.4s var(--curva), padding-left 0.5s var(--curva);
+}
+
+.indice-item summary::-webkit-details-marker {
+  display: none; /* saca el triángulo por defecto (Safari) */
+}
+
+/* Número en cursiva dorada: mismo lenguaje que la palabra destacada de los títulos */
+.indice-numero {
+  min-width: 2.5ch;
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--color-acento);
+}
+
+/* Un "+" que gira 45° y se convierte en "×" al abrir */
+.indice-item summary::after {
+  content: "+";
+  content: "+" / "";
+  margin-left: auto;
+  font-family: var(--fuente-texto);
+  font-size: 0.75em;
+  font-weight: 300;
+  color: var(--color-acento);
+  transition: transform 0.5s var(--curva);
+}
+
+.indice-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+/* Al pasar el mouse, la fila se corre apenas a la derecha: invita a tocarla */
+.indice-item summary:hover {
+  padding-left: var(--espacio-2);
+  color: var(--color-acento);
+}
+
+.indice-contenido {
+  padding: 0 0 var(--espacio-8) calc(2.5ch * 0.55 + var(--espacio-6));
+}
+
+.indice-contenido p {
+  margin-bottom: var(--espacio-2);
+  color: var(--color-texto-suave);
+}
+
+/* Animación de apertura, en dos capas:
+   1) En TODOS los navegadores: el contenido aparece con un fundido. */
+.indice-item[open] .indice-contenido {
+  animation: aparecer 0.6s var(--curva);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* 2) Donde se soporta (Chrome/Edge modernos): además, el panel se despliega suave.
+   interpolate-size permite animar hacia height:auto, algo que CSS no podía hacer.
+   @supports: si el navegador no lo entiende, ignora todo el bloque. */
+@supports (interpolate-size: allow-keywords) {
+  .indice-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .indice-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.5s var(--curva), content-visibility 0.5s allow-discrete;
+  }
+
+  .indice-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .terapias {
+    grid-template-columns: 4fr 7fr;
+    gap: var(--espacio-24);
+    align-items: start;
+  }
+
+  /* El título queda "pegado" mientras se recorre el índice */
+  .terapias-intro {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+
+/* 15. VIVIANA ------------------------------------------------------
+   Fondo arena: alterna con el crema y marca un cambio de tema. */
+.viviana {
+  display: grid;
+  gap: var(--espacio-16);
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+  background-color: var(--color-arena);
+}
+
+/* Bloque desfasado detrás de la foto (sombra sólida, sin desenfoque):
+   tercera variante del "marco", ahora lleno en lugar de línea */
+.viviana-imagen {
+  width: min(85%, 26rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  justify-self: center;
+  filter: var(--filtro-foto);
+  box-shadow: -1.25rem 1.25rem 0 rgb(166 134 96 / 0.2);
+}
+
+.viviana h2 {
+  margin-bottom: var(--espacio-8);
+}
+
+/* La cita: la voz de Viviana en cursiva grande. Es el centro de la sección. */
+.cita {
+  max-width: 22ch;
+  margin-bottom: var(--espacio-12);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--color-texto);
+}
+
+.viviana-enlaces {
+  display: grid;
+  gap: var(--espacio-1);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56.25rem) {
+  .viviana {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: var(--espacio-24);
+  }
+
+  .viviana-imagen {
+    width: 100%;
+    max-width: 28rem;
+    justify-self: end;
   }
 }
