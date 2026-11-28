@@ -5,6 +5,10 @@
 2. Que vea su canal de YouTube y la siga en Instagram.
 3. Que conozca quién es ella, qué hace y cómo trabaja.
 
+## Quién es
+- **Viviana**: profesora holística espiritual y responsable de Shivani Centro Holístico.
+- Voz de los textos: primera persona (Viviana), salvo en cursos y certificados, donde habla "el centro".
+
 ## Público y modalidad
 - Personas mayores de 18 años.
 - Atención presencial en **Tandil** y online por videollamada.
