@@ -43,14 +43,23 @@ Regresiones a vidas pasadas · Meditación / Yoga
 ## Dominio
 Primero `usuario.github.io`. Cuando el sitio esté terminado se compra un dominio propio.
 
+## Contacto y redes
+- WhatsApp: +54 9 2494 467049 → `https://wa.me/5492494467049?text=...`
+- YouTube: https://www.youtube.com/@vivigenson3229
+- Instagram: pendiente
+
 ## Identidad visual
-- Logo a crear: tipografía formal "Shivani Centro Holístico" + silueta de mujer meditando, basada en su foto de perfil.
-- Paleta de colores: pendiente.
+- Referencia de logo: `_originales/logo-referencia/` (imagen generada con IA: loto dorado + "SHIVANI / CENTRO HOLÍSTICO").
+- Hay que rehacerlo en SVG con fondo transparente y en tres variantes: completo (vertical), horizontal (header) e isotipo (favicon y redes).
+- Tipografías: serif elegante para el nombre (tipo Cinzel o Cormorant) + sans geométrica espaciada para el bajado (tipo Montserrat).
+- Paleta: dorado, crema y blanco (los valores exactos se sacan del logo).
+- A definir: si el logo es solo el loto o se combina con una silueta meditando.
 
 ## Pendiente
 - [ ] Agrupar las terapias en categorías (validar con ella).
 - [ ] Modalidad de cada terapia: presencial, online o ambas.
 - [ ] Qué se da como sesión y qué como taller o curso.
-- [ ] Número de WhatsApp, usuario de Instagram y canal de YouTube.
+- [x] Número de WhatsApp y canal de YouTube.
+- [ ] Usuario de Instagram.
 - [ ] Textos de la bio y de cada servicio.
 - [ ] Videos de YouTube a destacar.
