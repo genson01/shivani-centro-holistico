@@ -1,0 +1,215 @@
+/* =============================================================
+   Shivani Centro Holístico — estilos
+   Mobile-first: los estilos base son para celular; las pantallas
+   más grandes se agregan con @media (min-width: ...).
+
+   1. Variables
+   2. Reset
+   3. Base y tipografía
+   4. Utilidades
+   5. Botones
+   ============================================================= */
+
+
+/* 1. VARIABLES ------------------------------------------------
+   Todo valor que se repite vive acá. Si mañana cambia el dorado,
+   se cambia en un solo lugar. */
+:root {
+  /* Colores: el contraste está medido (WCAG AA = 4.5:1 para texto) */
+  --color-texto: #3B3129;        /* 11.5:1 sobre crema */
+  --color-texto-suave: #6B5D50;  /* 5.8:1 sobre crema */
+  --color-acento: #7A5C36;       /* dorado oscuro: links, botones, texto destacado (5.6:1) */
+  --color-acento-hover: #5E4628;
+  --color-dorado: #A68660;       /* dorado del logo: SOLO decoración (3.1:1, no alcanza para texto) */
+  --color-fondo: #FBF3E4;        /* crema */
+  --color-fondo-alt: #F3E6CF;    /* crema oscuro, para alternar secciones */
+  --color-blanco: #FFFFFF;
+  --color-whatsapp: #128C7E;     /* verde oscuro de WhatsApp: el #25D366 con blanco no pasa (2:1) */
+
+  /* Tipografías: siempre con alternativas por si la fuente no carga */
+  --fuente-marca: "Cinzel", Georgia, serif;
+  --fuente-titulos: "Cormorant Garamond", Georgia, serif;
+  --fuente-texto: "Montserrat", system-ui, sans-serif;
+
+  /* Escala tipográfica. clamp(mínimo, preferido, máximo): el tamaño
+     crece con el ancho de pantalla, sin pasarse de los límites. */
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --titulo-3: 1.5rem;
+  --titulo-2: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --titulo-1: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+
+  /* Espaciado: escala basada en 4px (0.25rem). Usar siempre estos valores
+     da un ritmo visual parejo en todo el sitio. */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+  --espacio-12: 3rem;
+  --espacio-16: 4rem;
+
+  --ancho-max: 72rem;   /* ~1150px: el contenido no se estira de más en pantallas anchas */
+  --radio: 0.75rem;
+  --radio-boton: 999px; /* bordes totalmente redondeados (forma de píldora) */
+  --sombra: 0 2px 12px rgb(59 49 41 / 0.08);
+}
+
+
+/* 2. RESET ----------------------------------------------------
+   Cada navegador trae estilos propios distintos. Esto los empareja. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* el padding y el borde se incluyen en el ancho */
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* evita que iOS agrande el texto al girar el celular */
+  text-size-adjust: 100%;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%; /* una imagen nunca más ancha que su contenedor */
+  height: auto;    /* mantiene la proporción (gracias a width/height del HTML) */
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Scroll suave solo si la persona no pidió reducir el movimiento
+   (configuración del sistema; importante para quien sufre mareos) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* 3. BASE Y TIPOGRAFÍA -------------------------------------- */
+body {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-texto);
+  text-wrap: balance; /* reparte las palabras parejo entre líneas */
+}
+
+h1 { font-size: var(--titulo-1); }
+h2 { font-size: var(--titulo-2); }
+h3 { font-size: var(--titulo-3); }
+
+p {
+  max-width: 65ch; /* ~65 caracteres por línea: más que eso cansa la lectura */
+}
+
+a {
+  color: var(--color-acento);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-acento-hover);
+}
+
+/* Foco visible para quien navega con teclado.
+   :focus-visible no se muestra al hacer clic con el mouse, solo con Tab. */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* 4. UTILIDADES ---------------------------------------------- */
+
+/* Oculto a la vista pero leído por lectores de pantalla.
+   NO usar display:none (eso lo oculta también para los lectores). */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Saltar al contenido": fuera de pantalla hasta que recibe foco con Tab */
+.saltar {
+  position: absolute;
+  top: var(--espacio-2);
+  left: var(--espacio-2);
+  z-index: 100;
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-acento);
+  color: var(--color-blanco);
+  border-radius: var(--radio);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: translateY(0);
+}
+
+
+/* 5. BOTONES -------------------------------------------------
+   Son <a> con aspecto de botón: llevan a otro lugar (WhatsApp,
+   otra página). Un <button> es para acciones dentro de la página. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: 2.75rem; /* 44px: tamaño mínimo cómodo para tocar con el dedo */
+  padding: var(--espacio-3) var(--espacio-6);
+  border: 2px solid var(--color-acento);
+  border-radius: var(--radio-boton);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.boton-principal {
+  background-color: var(--color-acento);
+  color: var(--color-blanco); /* 6.2:1 */
+}
+
+.boton-principal:hover {
+  background-color: var(--color-acento-hover);
+  border-color: var(--color-acento-hover);
+  color: var(--color-blanco);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-acento);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
