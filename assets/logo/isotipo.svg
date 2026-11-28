@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 8 180 106" role="img" aria-labelledby="titulo">
+  <title id="titulo">Shivani Centro Holístico</title>
+  <!-- Loto simplificado. Los pétalos se dibujan de atrás hacia adelante:
+       el relleno crema de los de adelante tapa las líneas de los de atrás. -->
+  <g fill="#FBF3E4" stroke="#A68660" stroke-width="3" stroke-linejoin="round">
+    <!-- pétalos exteriores -->
+    <path d="M100 100 C70 100 44 84 32 56 C58 60 86 76 100 100 Z"/>
+    <path d="M100 100 C130 100 156 84 168 56 C142 60 114 76 100 100 Z"/>
+    <!-- pétalos intermedios -->
+    <path d="M100 100 C76 90 60 64 64 32 C82 46 97 70 100 100 Z"/>
+    <path d="M100 100 C124 90 140 64 136 32 C118 46 103 70 100 100 Z"/>
+    <!-- pétalo central -->
+    <path d="M100 100 C80 76 82 40 100 12 C118 40 120 76 100 100 Z"/>
+    <!-- hojas inferiores -->
+    <path d="M100 100 C78 110 44 110 14 97 C44 87 78 89 100 100 Z"/>
+    <path d="M100 100 C122 110 156 110 186 97 C156 87 122 89 100 100 Z"/>
+  </g>
+</svg>
