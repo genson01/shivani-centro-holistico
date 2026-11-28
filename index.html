@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: el título es lo que aparece en Google y en la pestaña. Unos 60 caracteres como máximo. -->
+  <title>Shivani Centro Holístico | Terapias holísticas en Tandil y online</title>
+  <meta name="description" content="Constelaciones familiares, reiki, hipnosis, biodecodificación y más. Sesiones presenciales en Tandil y por videollamada, talleres y cursos con certificado.">
+
+  <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook).
+       og:image y og:url necesitan una URL absoluta: se completan al publicar el sitio. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Shivani Centro Holístico">
+  <meta property="og:title" content="Shivani Centro Holístico | Tandil y online">
+  <meta property="og:description" content="Terapias holísticas, talleres y cursos con certificado. Sesiones presenciales en Tandil y por videollamada.">
+
+  <!-- Íconos -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#FBF3E4">
+</head>
+<body>
+  <!-- Accesibilidad: quien navega con teclado puede saltear el menú.
+       Va primero en el HTML; con CSS queda oculto hasta que recibe foco. -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- 1. HEADER -->
+  <header class="header">
+    <a class="marca" href="index.html">
+      <!-- alt vacío: el texto de al lado ya dice el nombre; si no, el lector de pantalla lo leería dos veces -->
+      <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
+      <span class="marca-nombre">Shivani</span>
+      <span class="marca-bajada">Centro Holístico</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="terapias.html">Terapias</a></li>
+        <li><a href="formaciones.html">Formaciones</a></li>
+      </ul>
+    </nav>
+
+    <a class="boton boton-header" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+      Pedir turno
+    </a>
+  </header>
+
+  <!-- tabindex="-1": permite que el link "Saltar al contenido" mueva el foco acá -->
+  <main id="contenido" tabindex="-1">
+    <!-- 2. HERO -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-texto">
+        <!-- hgroup: agrupa el título con su frase. El h1 lleva la búsqueda (qué + dónde)
+             y la frase emocional va como párrafo, sin competir como otro título. -->
+        <hgroup>
+          <p class="hero-antetitulo">Un espacio para volver a vos</p>
+          <h1 id="hero-titulo">Terapias holísticas en Tandil y online</h1>
+        </hgroup>
+        <!-- TEXTO PROVISORIO: lo define Viviana -->
+        <p class="hero-bajada">
+          Soy Viviana. Te acompaño en sesiones individuales, talleres y cursos
+          para que reconectes con tu energía y tu bienestar.
+        </p>
+        <div class="hero-acciones">
+          <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+            Pedir turno por WhatsApp
+          </a>
+          <a class="boton boton-secundario" href="terapias.html">Ver terapias</a>
+        </div>
+      </div>
+
+      <!-- srcset + sizes: el navegador elige la versión según el ancho de pantalla.
+           Un celular baja la de 800 (98 KB) en lugar de la de 1600 (329 KB).
+           width/height: reservan el espacio antes de que cargue y así el texto no "salta".
+           Es la imagen principal: sin lazy y con prioridad alta. -->
+      <img class="hero-imagen"
+           src="assets/img/espacio-salon-800.jpg"
+           srcset="assets/img/espacio-salon-800.jpg 800w,
+                   assets/img/espacio-salon-1600.jpg 1600w"
+           sizes="(min-width: 900px) 50vw, 100vw"
+           width="1600" height="1200"
+           fetchpriority="high"
+           alt="Salón del centro con asientos de meditación en ronda alrededor de una pirámide">
+    </section>
+
+    <!-- 3. MODALIDADES -->
+    <section class="modalidades" aria-labelledby="modalidades-titulo">
+      <!-- Toda sección necesita un título. Este se oculta visualmente con CSS,
+           pero los lectores de pantalla lo leen. -->
+      <h2 id="modalidades-titulo" class="solo-lectores">Modalidades de atención</h2>
+      <ul>
+        <li>
+          <h3>Presencial en Tandil</h3>
+          <p>En mi espacio, un ambiente pensado para tu calma.</p>
+        </li>
+        <li>
+          <h3>Online por videollamada</h3>
+          <p>Desde donde estés, con la misma presencia y cuidado.</p>
+        </li>
+        <li>
+          <h3>Cursos con certificado</h3>
+          <p>Formaciones con certificado de Shivani Centro Holístico.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. DESTACADO: CONSTELACIONES -->
+    <section class="destacado" aria-labelledby="constelaciones-titulo">
+      <p class="etiqueta">La más elegida</p>
+      <h2 id="constelaciones-titulo">Constelaciones familiares</h2>
+      <!-- TEXTO PROVISORIO: lo define Viviana -->
+      <p>
+        Una mirada a tu historia familiar para comprender patrones que se repiten
+        en tus vínculos, tus emociones y tu vida, y empezar a liberarlos.
+      </p>
+      <div class="destacado-acciones">
+        <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20consultar%20por%20Constelaciones%20familiares." target="_blank" rel="noopener">
+          Consultar por WhatsApp
+        </a>
+        <a class="boton boton-secundario" href="terapias.html#constelaciones">Más sobre constelaciones</a>
+      </div>
+    </section>
+
+    <!-- 5. CATEGORÍAS DE TERAPIAS -->
+    <section class="categorias" aria-labelledby="terapias-titulo">
+      <h2 id="terapias-titulo">Terapias</h2>
+      <p>Sesiones individuales, presenciales u online.</p>
+      <!-- Lista: son 4 elementos del mismo tipo. El lector de pantalla anuncia "lista de 4 elementos". -->
+      <ul class="tarjetas">
+        <li class="tarjeta">
+          <h3>Energéticas</h3>
+          <p>Reiki, limpieza energética, Munay Ki, iniciaciones y apertura.</p>
+          <!-- Texto del link descriptivo: "Ver más" repetido 4 veces no le dice nada a quien navega por links -->
+          <a href="terapias.html#energeticas">Ver terapias energéticas</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Mente e inconsciente</h3>
+          <p>Hipnosis, biodecodificación, 9 niveles lógicos y regresiones a vidas pasadas.</p>
+          <a href="terapias.html#mente">Ver terapias de mente e inconsciente</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Sanación emocional</h3>
+          <p>Sanar el niño interior y sanación del útero.</p>
+          <a href="terapias.html#sanacion">Ver terapias de sanación emocional</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Guía y práctica</h3>
+          <p>Tarot, meditación y yoga.</p>
+          <a href="terapias.html#guia">Ver guía y práctica</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. FORMACIONES (habla "el centro": es quien certifica) -->
+    <section class="formaciones" aria-labelledby="formaciones-titulo">
+      <h2 id="formaciones-titulo">Formaciones</h2>
+      <!-- TEXTO PROVISORIO -->
+      <p>Espacios para aprender, compartir y profundizar en tu camino.</p>
+      <ul>
+        <li><strong>Talleres grupales</strong>: encuentros para vivir la experiencia en comunidad.</li>
+        <li><strong>Cursos con certificado</strong>: formaciones con certificado emitido por Shivani Centro Holístico.</li>
+      </ul>
+      <a class="boton boton-secundario" href="formaciones.html">Ver formaciones</a>
+    </section>
+
+    <!-- 7. SOBRE VIVIANA -->
+    <section class="sobre" aria-labelledby="sobre-titulo">
+      <!-- PENDIENTE: foto de Viviana. Cuando esté, va acá:
+           <img src="assets/img/viviana-800.jpg" alt="Viviana en su espacio" width="..." height="..." loading="lazy"> -->
+      <h2 id="sobre-titulo">Hola, soy Viviana</h2>
+      <!-- TEXTO PROVISORIO: lo escribe Viviana -->
+      <p>
+        Acompaño procesos de sanación y autoconocimiento desde hace años,
+        integrando distintas herramientas para que cada persona encuentre su propio camino.
+      </p>
+      <a class="boton boton-secundario" href="sobre-mi.html">Conocé mi historia</a>
+    </section>
+
+    <!-- 8. YOUTUBE
+         Sin iframes: cada video es un link con su miniatura (unos 20 KB contra unos 500 KB de un iframe).
+         Si no hay JavaScript, el link abre YouTube y funciona igual.
+         Con JS (etapa 5) lo reemplazamos por el reproductor al hacer clic. -->
+    <section class="videos" aria-labelledby="videos-titulo">
+      <h2 id="videos-titulo">Meditaciones guiadas en mi canal</h2>
+      <ul class="videos-lista">
+        <!-- Último video publicado (16/09/2026) -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=wdydXcM0Qbg" target="_blank" rel="noopener" data-video-id="wdydXcM0Qbg">
+            <img src="https://i.ytimg.com/vi/wdydXcM0Qbg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Ejercicio de alineación emocional</span>
+          </a>
+        </li>
+        <!-- Más visto -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=EjNZIzhJ-Fs" target="_blank" rel="noopener" data-video-id="EjNZIzhJ-Fs">
+            <img src="https://i.ytimg.com/vi/EjNZIzhJ-Fs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Toma de los padres y desapego de mandatos</span>
+          </a>
+        </li>
+        <!-- Segundo más visto -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=e4QJiSifYso" target="_blank" rel="noopener" data-video-id="e4QJiSifYso">
+            <img src="https://i.ytimg.com/vi/e4QJiSifYso/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Abraza tu ansiedad y libera el control</span>
+          </a>
+        </li>
+      </ul>
+      <a class="boton boton-secundario" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">Ver el canal completo</a>
+    </section>
+
+    <!-- 9. PASOS -->
+    <section class="pasos" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo">¿Cómo pedir un turno?</h2>
+      <!-- <ol> y no <ul>: el orden importa. El lector anuncia "lista de 3 elementos, 1, 2, 3". -->
+      <ol>
+        <li>Me escribís por WhatsApp y me contás qué estás buscando.</li>
+        <li>Coordinamos la terapia, la modalidad y el horario.</li>
+        <li>Nos encontramos en mi espacio en Tandil o por videollamada.</li>
+      </ol>
+      <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+        Escribime por WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer">
+    <a class="marca" href="index.html">
+      <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
+      <span class="marca-nombre">Shivani</span>
+      <span class="marca-bajada">Centro Holístico</span>
+    </a>
+
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="terapias.html">Terapias</a></li>
+        <li><a href="formaciones.html">Formaciones</a></li>
+      </ul>
+    </nav>
+
+    <ul class="redes">
+      <li><a href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">YouTube</a></li>
+      <!-- PENDIENTE: usuario de Instagram -->
+      <li><a href="https://wa.me/5492494467049" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+
+    <address>Sesiones presenciales en Tandil, Buenos Aires, y online por videollamada.</address>
+
+    <p class="aviso">
+      Las terapias holísticas acompañan procesos personales y no reemplazan
+      tratamientos médicos, psicológicos ni psiquiátricos.
+    </p>
+
+    <p><small>© 2026 Shivani Centro Holístico</small></p>
+  </footer>
+
+  <!-- 11. BOTÓN FLOTANTE: fuera del footer porque es de toda la página -->
+  <a class="whatsapp-flotante" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+    WhatsApp
+  </a>
+</body>
+</html>
