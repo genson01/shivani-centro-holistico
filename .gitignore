@@ -1,0 +1,6 @@
+# Imágenes originales sin procesar: pesadas y con metadatos (pueden incluir GPS).
+# No se publican. Las versiones optimizadas van a assets/img/
+_originales/
+
+# Sistema
+.DS_Store
