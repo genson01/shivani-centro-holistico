@@ -30,6 +30,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&text=SHIVANshivan&display=swap">
 
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- defer: el JS se descarga en paralelo y se ejecuta cuando el HTML terminó de leerse.
+       No bloquea la carga de la página y puede encontrar todos los elementos. -->
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <!-- Accesibilidad: quien navega con teclado puede saltear el menú.
@@ -82,6 +86,12 @@
           </a>
           <a class="boton boton-secundario" href="terapias.html">Ver terapias</a>
         </div>
+        <!-- Reemplaza la sección "Modalidades": la misma información en una línea -->
+        <ul class="hero-modalidades" aria-label="Modalidades">
+          <li>Presencial en Tandil</li>
+          <li>Online</li>
+          <li>Cursos con certificado</li>
+        </ul>
       </div>
 
       <!-- El contenedor permite dibujar con CSS el marco dorado desfasado detrás del arco -->
@@ -102,105 +112,142 @@
       </div>
     </section>
 
-    <!-- 3. MODALIDADES -->
-    <section class="modalidades" aria-labelledby="modalidades-titulo">
-      <!-- Toda sección necesita un título. Este se oculta visualmente con CSS,
-           pero los lectores de pantalla lo leen. -->
-      <h2 id="modalidades-titulo" class="solo-lectores">Modalidades de atención</h2>
-      <ul>
-        <li>
-          <h3>Presencial en Tandil</h3>
-          <p>En mi espacio, un ambiente pensado para tu calma.</p>
-        </li>
-        <li>
-          <h3>Online por videollamada</h3>
-          <p>Desde donde estés, con la misma presencia y cuidado.</p>
-        </li>
-        <li>
-          <h3>Cursos con certificado</h3>
-          <p>Formaciones con certificado de Shivani Centro Holístico.</p>
-        </li>
+    <!-- 2. CINTA DE TERAPIAS
+         Se desplaza de costado a medida que la persona scrollea (js/main.js).
+         No se mueve sola: el movimiento lo genera quien navega, así no distrae
+         ni necesita un botón de pausa. Sin JS, queda quieta y se lee igual. -->
+    <div class="cinta">
+      <ul class="cinta-lista" aria-label="Terapias que ofrezco">
+        <li>Constelaciones familiares</li>
+        <li>Reiki</li>
+        <li>Biodecodificación</li>
+        <li>Tarot</li>
+        <li>Hipnosis</li>
+        <li>Limpieza energética</li>
+        <li>Niño interior</li>
+        <li>Munay Ki</li>
+        <li>Regresiones</li>
+        <li>Sanación del útero</li>
+        <li>9 niveles lógicos</li>
+        <li>Meditación y yoga</li>
       </ul>
-    </section>
+      <!-- Copia para que la cinta no tenga un "hueco" al desplazarse.
+           aria-hidden: el lector de pantalla lee la lista una sola vez. -->
+      <ul class="cinta-lista" aria-hidden="true">
+        <li>Constelaciones familiares</li>
+        <li>Reiki</li>
+        <li>Biodecodificación</li>
+        <li>Tarot</li>
+        <li>Hipnosis</li>
+        <li>Limpieza energética</li>
+        <li>Niño interior</li>
+        <li>Munay Ki</li>
+        <li>Regresiones</li>
+        <li>Sanación del útero</li>
+        <li>9 niveles lógicos</li>
+        <li>Meditación y yoga</li>
+      </ul>
+    </div>
 
-    <!-- 4. DESTACADO: CONSTELACIONES -->
-    <section class="destacado" aria-labelledby="constelaciones-titulo">
-      <p class="etiqueta">La más elegida</p>
-      <h2 id="constelaciones-titulo">Constelaciones familiares</h2>
-      <!-- TEXTO PROVISORIO: lo define Viviana -->
-      <p>
-        Una mirada a tu historia familiar para comprender patrones que se repiten
-        en tus vínculos, tus emociones y tu vida, y empezar a liberarlos.
-      </p>
-      <div class="destacado-acciones">
-        <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20consultar%20por%20Constelaciones%20familiares." target="_blank" rel="noopener">
-          Consultar por WhatsApp
-        </a>
-        <a class="boton boton-secundario" href="terapias.html#constelaciones">Más sobre constelaciones</a>
+    <!-- 3. CONSTELACIONES: la sección cacao, el momento "premium" -->
+    <section class="constelaciones" aria-labelledby="constelaciones-titulo">
+      <div class="constelaciones-visual">
+        <img src="assets/img/detalle-piramide-600.jpg"
+             srcset="assets/img/detalle-piramide-600.jpg 600w,
+                     assets/img/detalle-piramide-1000.jpg 1000w"
+             sizes="(min-width: 900px) 40vw, 90vw"
+             width="1000" height="1250"
+             loading="lazy"
+             alt="Pirámide en el centro de una ronda de asientos de meditación">
+      </div>
+      <div class="constelaciones-texto">
+        <p class="etiqueta">La más elegida</p>
+        <h2 id="constelaciones-titulo">Constelaciones <em>familiares</em></h2>
+        <!-- TEXTO PROVISORIO: lo define Viviana -->
+        <p>Comprender los patrones que se repiten en tu historia familiar para empezar a liberarlos.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20consultar%20por%20Constelaciones%20familiares." target="_blank" rel="noopener">
+            Consultar por WhatsApp
+          </a>
+          <!-- Link de texto en vez de un segundo botón: un solo botón por sección, así destaca -->
+          <a class="enlace-flecha" href="terapias.html#constelaciones">Más sobre constelaciones</a>
+        </div>
       </div>
     </section>
 
-    <!-- 5. CATEGORÍAS DE TERAPIAS -->
-    <section class="categorias" aria-labelledby="terapias-titulo">
-      <h2 id="terapias-titulo">Terapias</h2>
-      <p>Sesiones individuales, presenciales u online.</p>
-      <!-- Lista: son 4 elementos del mismo tipo. El lector de pantalla anuncia "lista de 4 elementos". -->
-      <ul class="tarjetas">
-        <li class="tarjeta">
-          <h3>Energéticas</h3>
-          <p>Reiki, limpieza energética, Munay Ki, iniciaciones y apertura.</p>
-          <!-- Texto del link descriptivo: "Ver más" repetido 4 veces no le dice nada a quien navega por links -->
-          <a href="terapias.html#energeticas">Ver terapias energéticas</a>
-        </li>
-        <li class="tarjeta">
-          <h3>Mente e inconsciente</h3>
-          <p>Hipnosis, biodecodificación, 9 niveles lógicos y regresiones a vidas pasadas.</p>
-          <a href="terapias.html#mente">Ver terapias de mente e inconsciente</a>
-        </li>
-        <li class="tarjeta">
-          <h3>Sanación emocional</h3>
-          <p>Sanar el niño interior y sanación del útero.</p>
-          <a href="terapias.html#sanacion">Ver terapias de sanación emocional</a>
-        </li>
-        <li class="tarjeta">
-          <h3>Guía y práctica</h3>
-          <p>Tarot, meditación y yoga.</p>
-          <a href="terapias.html#guia">Ver guía y práctica</a>
-        </li>
-      </ul>
+    <!-- 4. TERAPIAS: índice desplegable.
+         <details>/<summary> son nativos: se abren sin JavaScript, funcionan con teclado
+         y el lector de pantalla anuncia "contraído / expandido". -->
+    <section class="terapias" aria-labelledby="terapias-titulo">
+      <div class="terapias-intro">
+        <p class="etiqueta">Sesiones individuales</p>
+        <h2 id="terapias-titulo">Terapias para <em>cada</em> proceso</h2>
+        <a class="enlace-flecha" href="terapias.html">Ver todas las terapias</a>
+      </div>
+      <div class="indice">
+        <details class="indice-item">
+          <summary><span class="indice-numero">01</span> Energéticas</summary>
+          <div class="indice-contenido">
+            <p>Reiki · Limpieza energética · Munay Ki · Iniciaciones y apertura</p>
+            <a class="enlace-flecha" href="terapias.html#energeticas">Ver terapias energéticas</a>
+          </div>
+        </details>
+        <details class="indice-item">
+          <summary><span class="indice-numero">02</span> Mente e inconsciente</summary>
+          <div class="indice-contenido">
+            <p>Hipnosis · Biodecodificación · 9 niveles lógicos · Regresiones a vidas pasadas</p>
+            <a class="enlace-flecha" href="terapias.html#mente">Ver terapias de mente e inconsciente</a>
+          </div>
+        </details>
+        <details class="indice-item">
+          <summary><span class="indice-numero">03</span> Sanación emocional</summary>
+          <div class="indice-contenido">
+            <p>Sanar el niño interior · Sanación del útero</p>
+            <a class="enlace-flecha" href="terapias.html#sanacion">Ver terapias de sanación emocional</a>
+          </div>
+        </details>
+        <details class="indice-item">
+          <summary><span class="indice-numero">04</span> Guía y práctica</summary>
+          <div class="indice-contenido">
+            <p>Tarot · Meditación · Yoga</p>
+            <a class="enlace-flecha" href="terapias.html#guia">Ver guía y práctica</a>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <!-- 6. FORMACIONES (habla "el centro": es quien certifica) -->
-    <section class="formaciones" aria-labelledby="formaciones-titulo">
-      <h2 id="formaciones-titulo">Formaciones</h2>
-      <!-- TEXTO PROVISORIO -->
-      <p>Espacios para aprender, compartir y profundizar en tu camino.</p>
-      <ul>
-        <li><strong>Talleres grupales</strong>: encuentros para vivir la experiencia en comunidad.</li>
-        <li><strong>Cursos con certificado</strong>: formaciones con certificado emitido por Shivani Centro Holístico.</li>
-      </ul>
-      <a class="boton boton-secundario" href="formaciones.html">Ver formaciones</a>
+    <!-- 5. VIVIANA + FORMACIONES -->
+    <section class="viviana" aria-labelledby="viviana-titulo">
+      <!-- PENDIENTE: reemplazar por la foto de Viviana cuando esté -->
+      <img class="viviana-imagen"
+           src="assets/img/detalle-altar-600.jpg"
+           srcset="assets/img/detalle-altar-600.jpg 600w,
+                   assets/img/detalle-altar-800.jpg 800w"
+           sizes="(min-width: 900px) 34vw, 80vw"
+           width="800" height="1000"
+           loading="lazy"
+           alt="Altar del espacio con un buda, una vela y una planta">
+      <div class="viviana-texto">
+        <p class="etiqueta">Quién te acompaña</p>
+        <h2 id="viviana-titulo">Hola, soy <em>Viviana</em></h2>
+        <!-- TEXTO PROVISORIO: lo escribe Viviana -->
+        <p class="cita">“Cada persona trae su propio camino. Mi trabajo es acompañarte a recorrerlo.”</p>
+        <ul class="viviana-enlaces">
+          <li><a class="enlace-flecha" href="sobre-mi.html">Conocé mi historia</a></li>
+          <li><a class="enlace-flecha" href="formaciones.html">Talleres y cursos con certificado</a></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- 7. SOBRE VIVIANA -->
-    <section class="sobre" aria-labelledby="sobre-titulo">
-      <!-- PENDIENTE: foto de Viviana. Cuando esté, va acá:
-           <img src="assets/img/viviana-800.jpg" alt="Viviana en su espacio" width="..." height="..." loading="lazy"> -->
-      <h2 id="sobre-titulo">Hola, soy Viviana</h2>
-      <!-- TEXTO PROVISORIO: lo escribe Viviana -->
-      <p>
-        Acompaño procesos de sanación y autoconocimiento desde hace años,
-        integrando distintas herramientas para que cada persona encuentre su propio camino.
-      </p>
-      <a class="boton boton-secundario" href="sobre-mi.html">Conocé mi historia</a>
-    </section>
-
-    <!-- 8. YOUTUBE
-         Sin iframes: cada video es un link con su miniatura (unos 20 KB contra unos 500 KB de un iframe).
-         Si no hay JavaScript, el link abre YouTube y funciona igual.
-         Con JS (etapa 5) lo reemplazamos por el reproductor al hacer clic. -->
+    <!-- 6. YOUTUBE
+         Sin iframes: cada video es un link con su miniatura (unos 15 KB contra unos 500 KB de un iframe).
+         Si no hay JavaScript, el link abre YouTube y funciona igual. -->
     <section class="videos" aria-labelledby="videos-titulo">
-      <h2 id="videos-titulo">Meditaciones guiadas en mi canal</h2>
+      <div class="videos-intro">
+        <p class="etiqueta">En mi canal</p>
+        <h2 id="videos-titulo">Meditaciones <em>guiadas</em></h2>
+        <a class="enlace-flecha" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">Ver el canal completo</a>
+      </div>
       <ul class="videos-lista">
         <!-- Último video publicado (16/09/2026) -->
         <li>
@@ -224,17 +271,17 @@
           </a>
         </li>
       </ul>
-      <a class="boton boton-secundario" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">Ver el canal completo</a>
     </section>
 
-    <!-- 9. PASOS -->
-    <section class="pasos" aria-labelledby="pasos-titulo">
-      <h2 id="pasos-titulo">¿Cómo pedir un turno?</h2>
-      <!-- <ol> y no <ul>: el orden importa. El lector anuncia "lista de 3 elementos, 1, 2, 3". -->
-      <ol>
-        <li>Me escribís por WhatsApp y me contás qué estás buscando.</li>
-        <li>Coordinamos la terapia, la modalidad y el horario.</li>
-        <li>Nos encontramos en mi espacio en Tandil o por videollamada.</li>
+    <!-- 7. CIERRE: los pasos, resumidos en una línea -->
+    <section class="cierre" aria-labelledby="cierre-titulo">
+      <p class="etiqueta">El primer paso</p>
+      <h2 id="cierre-titulo">Escribime y <em>coordinamos</em></h2>
+      <!-- <ol>: el orden importa -->
+      <ol class="pasos">
+        <li>Me contás qué buscás</li>
+        <li>Elegimos terapia y modalidad</li>
+        <li>Nos encontramos</li>
       </ol>
       <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
         Escribime por WhatsApp

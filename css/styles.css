@@ -703,3 +703,210 @@ a:hover {
     justify-self: end;
   }
 }
+
+/* Línea de modalidades: reemplaza a una sección entera.
+   Celular: en columna, con un rombito dorado delante de cada una.
+   (En fila, el rombo podía quedar colgando al principio del segundo renglón,
+   y CSS no puede saber dónde se corta una línea.)
+   Desde 576px: en fila, con el rombo solo ENTRE elementos. */
+.hero-modalidades {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin-top: var(--espacio-12);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.hero-modalidades li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.hero-modalidades li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-dorado);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 36rem) {
+  .hero-modalidades {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-modalidades li:first-child::before {
+    display: none;
+  }
+}
+
+
+/* 11. COMPONENTES COMPARTIDOS ---------------------------------- */
+
+/* Link con flecha: la alternativa liviana al botón secundario.
+   Regla del sitio: UN botón por sección (la acción principal) y el resto, links.
+   La línea de abajo se "dibuja" de izquierda a derecha al pasar el mouse:
+   es un degradé de 1px de alto cuyo ancho (background-size) pasa de 0 a 100%. */
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 2.75rem;
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-acento);
+  background: linear-gradient(currentColor, currentColor) no-repeat left 75% / 0 1px;
+  transition: background-size 0.5s var(--curva);
+}
+
+.enlace-flecha::after {
+  content: "→";
+  content: "→" / "";
+  letter-spacing: 0;
+  transition: transform 0.4s var(--curva);
+}
+
+.enlace-flecha:hover {
+  background-size: 100% 1px;
+}
+
+.enlace-flecha:hover::after {
+  transform: translateX(0.3rem);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4) var(--espacio-8);
+}
+
+
+/* 12. CINTA DE TERAPIAS -----------------------------------------
+   Dos listas iguales una al lado de la otra. JS las corre hacia la izquierda
+   según el scroll; cuando la primera salió entera, el desplazamiento vuelve a 0
+   y como la segunda es idéntica, el salto no se nota: loop infinito. */
+.cinta {
+  display: flex;
+  overflow: hidden;
+  padding-block: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
+  border-block: 1px solid rgb(166 134 96 / 0.3);
+}
+
+.cinta-lista {
+  display: flex;
+  flex: none; /* no se achica: cada lista mide lo que mide su contenido */
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding: 0 clamp(1.5rem, 1rem + 2vw, 3rem) 0 0; /* = gap: así el empalme queda parejo */
+  list-style: none;
+  transform: translateX(var(--desplazamiento, 0px));
+  will-change: transform; /* avisa al navegador que esto se va a mover: lo optimiza */
+}
+
+.cinta-lista li {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+/* Ritmo editorial: una recta, una cursiva dorada */
+.cinta-lista li:nth-child(even) {
+  font-style: italic;
+  color: var(--color-acento);
+}
+
+.cinta-lista li::after {
+  content: "✦";
+  content: "✦" / "";
+  font-size: 0.4em;
+  font-style: normal;
+  color: var(--color-dorado);
+}
+
+
+/* 13. CONSTELACIONES: SECCIÓN CACAO ------------------------------
+   El único fondo oscuro del main: rompe la monotonía del crema
+   y le da jerarquía a la terapia más elegida. */
+.constelaciones {
+  display: grid;
+  gap: var(--espacio-12);
+  /* padding lateral "inteligente": en pantallas anchas centra el contenido en
+     --ancho-max, pero el fondo cacao sigue ocupando todo el ancho */
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+  background-color: var(--color-cacao);
+  color: var(--color-fondo);
+}
+
+.constelaciones h2 {
+  margin-bottom: var(--espacio-6);
+  color: var(--color-fondo);
+}
+
+.constelaciones h2 em,
+.constelaciones .etiqueta,
+.constelaciones .enlace-flecha {
+  color: var(--color-claro-sobre-oscuro);
+}
+
+.constelaciones .etiqueta::before {
+  background-color: var(--color-claro-sobre-oscuro);
+}
+
+.constelaciones-texto > p:not(.etiqueta) {
+  max-width: 32ch;
+  margin-bottom: var(--espacio-12);
+  font-size: var(--texto-lg);
+  color: var(--color-suave-sobre-oscuro);
+}
+
+/* Sobre cacao, el botón se invierte: fondo dorado claro y texto cacao (8.5:1) */
+.constelaciones .boton-principal {
+  background-color: var(--color-claro-sobre-oscuro);
+  border-color: var(--color-claro-sobre-oscuro);
+  color: var(--color-cacao);
+}
+
+.constelaciones .boton-principal:hover {
+  background-color: var(--color-fondo);
+  border-color: var(--color-fondo);
+  color: var(--color-cacao);
+}
+
+.constelaciones :focus-visible {
+  outline-color: var(--color-claro-sobre-oscuro);
+}
+
+/* Marco fino POR DENTRO de la foto (outline con offset negativo):
+   otra variante del marco del hero, sin repetir el mismo recurso */
+.constelaciones-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: var(--filtro-foto);
+  outline: 1px solid rgb(217 188 140 / 0.55);
+  outline-offset: -1rem;
+}
+
+@media (min-width: 56.25rem) {
+  .constelaciones {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: var(--espacio-24);
+  }
+}
