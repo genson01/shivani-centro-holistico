@@ -125,11 +125,106 @@
       </div>
     </section>
 
-    <!-- 5. CATEGORÍAS ......... parte 3 -->
-    <!-- 6. FORMACIONES ........ parte 3 -->
-    <!-- 7. SOBRE VIVIANA ...... parte 3 -->
-    <!-- 8. YOUTUBE ............ parte 3 -->
-    <!-- 9. PASOS .............. parte 3 -->
+    <!-- 5. CATEGORÍAS DE TERAPIAS -->
+    <section class="categorias" aria-labelledby="terapias-titulo">
+      <h2 id="terapias-titulo">Terapias</h2>
+      <p>Sesiones individuales, presenciales u online.</p>
+      <!-- Lista: son 4 elementos del mismo tipo. El lector de pantalla anuncia "lista de 4 elementos". -->
+      <ul class="tarjetas">
+        <li class="tarjeta">
+          <h3>Energéticas</h3>
+          <p>Reiki, limpieza energética, Munay Ki, iniciaciones y apertura.</p>
+          <!-- Texto del link descriptivo: "Ver más" repetido 4 veces no le dice nada a quien navega por links -->
+          <a href="terapias.html#energeticas">Ver terapias energéticas</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Mente e inconsciente</h3>
+          <p>Hipnosis, biodecodificación, 9 niveles lógicos y regresiones a vidas pasadas.</p>
+          <a href="terapias.html#mente">Ver terapias de mente e inconsciente</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Sanación emocional</h3>
+          <p>Sanar el niño interior y sanación del útero.</p>
+          <a href="terapias.html#sanacion">Ver terapias de sanación emocional</a>
+        </li>
+        <li class="tarjeta">
+          <h3>Guía y práctica</h3>
+          <p>Tarot, meditación y yoga.</p>
+          <a href="terapias.html#guia">Ver guía y práctica</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. FORMACIONES (habla "el centro": es quien certifica) -->
+    <section class="formaciones" aria-labelledby="formaciones-titulo">
+      <h2 id="formaciones-titulo">Formaciones</h2>
+      <!-- TEXTO PROVISORIO -->
+      <p>Espacios para aprender, compartir y profundizar en tu camino.</p>
+      <ul>
+        <li><strong>Talleres grupales</strong>: encuentros para vivir la experiencia en comunidad.</li>
+        <li><strong>Cursos con certificado</strong>: formaciones con certificado emitido por Shivani Centro Holístico.</li>
+      </ul>
+      <a class="boton boton-secundario" href="formaciones.html">Ver formaciones</a>
+    </section>
+
+    <!-- 7. SOBRE VIVIANA -->
+    <section class="sobre" aria-labelledby="sobre-titulo">
+      <!-- PENDIENTE: foto de Viviana. Cuando esté, va acá:
+           <img src="assets/img/viviana-800.jpg" alt="Viviana en su espacio" width="..." height="..." loading="lazy"> -->
+      <h2 id="sobre-titulo">Hola, soy Viviana</h2>
+      <!-- TEXTO PROVISORIO: lo escribe Viviana -->
+      <p>
+        Acompaño procesos de sanación y autoconocimiento desde hace años,
+        integrando distintas herramientas para que cada persona encuentre su propio camino.
+      </p>
+      <a class="boton boton-secundario" href="sobre-mi.html">Conocé mi historia</a>
+    </section>
+
+    <!-- 8. YOUTUBE
+         Sin iframes: cada video es un link con su miniatura (unos 20 KB contra unos 500 KB de un iframe).
+         Si no hay JavaScript, el link abre YouTube y funciona igual.
+         Con JS (etapa 5) lo reemplazamos por el reproductor al hacer clic. -->
+    <section class="videos" aria-labelledby="videos-titulo">
+      <h2 id="videos-titulo">Meditaciones guiadas en mi canal</h2>
+      <ul class="videos-lista">
+        <!-- Último video publicado (16/09/2026) -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=wdydXcM0Qbg" target="_blank" rel="noopener" data-video-id="wdydXcM0Qbg">
+            <img src="https://i.ytimg.com/vi/wdydXcM0Qbg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Ejercicio de alineación emocional</span>
+          </a>
+        </li>
+        <!-- Más visto -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=EjNZIzhJ-Fs" target="_blank" rel="noopener" data-video-id="EjNZIzhJ-Fs">
+            <img src="https://i.ytimg.com/vi/EjNZIzhJ-Fs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Toma de los padres y desapego de mandatos</span>
+          </a>
+        </li>
+        <!-- Segundo más visto -->
+        <li>
+          <a class="video" href="https://www.youtube.com/watch?v=e4QJiSifYso" target="_blank" rel="noopener" data-video-id="e4QJiSifYso">
+            <img src="https://i.ytimg.com/vi/e4QJiSifYso/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-titulo">Abraza tu ansiedad y libera el control</span>
+          </a>
+        </li>
+      </ul>
+      <a class="boton boton-secundario" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">Ver el canal completo</a>
+    </section>
+
+    <!-- 9. PASOS -->
+    <section class="pasos" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo">¿Cómo pedir un turno?</h2>
+      <!-- <ol> y no <ul>: el orden importa. El lector anuncia "lista de 3 elementos, 1, 2, 3". -->
+      <ol>
+        <li>Me escribís por WhatsApp y me contás qué estás buscando.</li>
+        <li>Coordinamos la terapia, la modalidad y el horario.</li>
+        <li>Nos encontramos en mi espacio en Tandil o por videollamada.</li>
+      </ol>
+      <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+        Escribime por WhatsApp
+      </a>
+    </section>
   </main>
 
   <!-- 10. FOOTER -->
