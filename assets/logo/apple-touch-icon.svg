@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Fuente para generar apple-touch-icon.png (ícono al "agregar a inicio" en iPhone).
+       Lleva fondo opaco: iOS rellena con negro lo transparente.
+       Mismas formas que favicon.svg, achicadas al 70% y centradas. -->
+  <rect width="64" height="64" fill="#FBF3E4"/>
+  <g transform="translate(9.6 9.6) scale(0.7)" fill="#A68660" stroke="#FBF3E4" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M32 52 C18 52 8 42 7 26 C20 28 31 38 32 52 Z"/>
+    <path d="M32 52 C46 52 56 42 57 26 C44 28 33 38 32 52 Z"/>
+    <path d="M32 52 C18 42 19 22 32 8 C45 22 46 42 32 52 Z"/>
+    <path d="M32 52 C22 57 9 56 3 47 C13 44 24 46 32 52 C40 46 51 44 61 47 C55 56 42 57 32 52 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de logo — Shivani</title>
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* Página de prueba: NO es parte del sitio. Sirve para evaluar el logo. */
+    :root {
+      --dorado: #A68660;
+      --dorado-texto: #7A5C36; /* más oscuro: contraste legible sobre blanco */
+      --crema: #FBF3E4;
+      --blanco: #FFFFFF;
+    }
+    body { margin: 0; font-family: Montserrat, sans-serif; color: #444; background: #eee; }
+    h2 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 1rem; color: #888; }
+    section { padding: 2.5rem; margin: 1rem; border-radius: 8px; }
+
+    .nombre   { font-family: Cinzel, serif; font-weight: 500; color: var(--dorado-texto); letter-spacing: .08em; margin: 0; line-height: 1; }
+    .bajada   { font-family: Montserrat, sans-serif; color: var(--dorado); letter-spacing: .3em; text-transform: uppercase; margin: 0; }
+
+    .vertical { text-align: center; }
+    .vertical img { width: 260px; }
+    .vertical .nombre { font-size: 4rem; margin-top: 1.5rem; }
+    .vertical .bajada { font-size: 1rem; margin-top: .6rem; }
+
+    .header { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.5rem; background: var(--blanco); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .header img { height: 44px; }
+    .header .nombre { font-size: 1.5rem; }
+    .header .bajada { font-size: .6rem; margin-top: .25rem; }
+
+    .tamanios { display: flex; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .tamanios figure { margin: 0; text-align: center; font-size: .75rem; }
+    .avatar { width: 110px; height: 110px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; border: 1px solid #ddd; }
+    .avatar img { width: 72%; }
+    .oscuro { background: #2E2A26; }
+    .oscuro .bajada { color: #D9C29B; }
+    .oscuro .nombre { color: #E8D3AE; }
+  </style>
+</head>
+<body>
+  <section class="vertical" style="background: var(--crema)">
+    <h2>Versión completa (vertical)</h2>
+    <img src="../assets/logo/isotipo.svg" alt="">
+    <p class="nombre">SHIVANI</p>
+    <p class="bajada">Centro Holístico</p>
+  </section>
+
+  <section style="background: var(--crema)">
+    <h2>Versión horizontal (simulación de header)</h2>
+    <div class="header">
+      <img src="../assets/logo/isotipo.svg" alt="">
+      <div>
+        <p class="nombre">SHIVANI</p>
+        <p class="bajada">Centro Holístico</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--blanco)">
+    <h2>Tamaños chicos: favicon y perfil de redes</h2>
+    <div class="tamanios">
+      <figure><img src="../assets/logo/isotipo.svg" alt="" width="16"><figcaption>16px</figcaption></figure>
+      <figure><img src="../assets/logo/isotipo.svg" alt="" width="32"><figcaption>32px</figcaption></figure>
+      <figure><img src="../assets/logo/isotipo.svg" alt="" width="64"><figcaption>64px</figcaption></figure>
+      <figure><div class="avatar"><img src="../assets/logo/isotipo.svg" alt=""></div><figcaption>Instagram / YouTube</figcaption></figure>
+    </div>
+  </section>
+
+  <section style="background: var(--blanco)">
+    <h2>Favicon (versión simplificada) vs isotipo</h2>
+    <div class="tamanios">
+      <figure><img src="../assets/logo/favicon.svg" alt="" width="16"><figcaption>favicon 16px</figcaption></figure>
+      <figure><img src="../assets/logo/isotipo.svg" alt="" width="16"><figcaption>isotipo 16px</figcaption></figure>
+      <figure><img src="../assets/logo/favicon.svg" alt="" width="32"><figcaption>favicon 32px</figcaption></figure>
+      <figure><img src="../assets/logo/isotipo.svg" alt="" width="32"><figcaption>isotipo 32px</figcaption></figure>
+      <figure><img src="../assets/logo/favicon.svg" alt="" width="64"><figcaption>favicon 64px</figcaption></figure>
+      <figure style="background:#2E2A26;padding:.5rem;border-radius:6px;color:#ccc"><img src="../assets/logo/favicon.svg" alt="" width="32"><figcaption>pestaña oscura</figcaption></figure>
+      <figure><img src="../assets/logo/apple-touch-icon.png" alt="" width="90" style="border-radius:20px"><figcaption>ícono iPhone</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="vertical oscuro">
+    <h2>Sobre fondo oscuro (prueba de transparencia)</h2>
+    <img src="../assets/logo/isotipo.svg" alt="">
+    <p class="nombre">SHIVANI</p>
+    <p class="bajada">Centro Holístico</p>
+  </section>
+</body>
+</html>
