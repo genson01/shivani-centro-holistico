@@ -48,3 +48,44 @@ function iniciarCinta() {
 }
 
 iniciarCinta();
+
+
+/* VIDEOS DE YOUTUBE ----------------------------------------------
+   Al hacer clic en una miniatura, la reemplazamos por el reproductor.
+   Así el iframe (~500 KB) se descarga SOLO si alguien quiere ver el video. */
+function iniciarVideos() {
+  document.querySelectorAll('.video[data-video-id]').forEach((enlace) => {
+    enlace.addEventListener('click', (evento) => {
+      // Cmd/Ctrl/Shift + clic: la persona quiere abrirlo en otra pestaña. Respetamos eso.
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+      evento.preventDefault(); // evita que el link abra YouTube
+
+      const id = enlace.dataset.videoId;
+      const titulo = enlace.querySelector('.video-titulo').textContent;
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'video-reproductor';
+      // youtube-nocookie: la versión de YouTube que no guarda cookies hasta que se da play
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = titulo; // los lectores de pantalla anuncian el iframe con este título
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      // YouTube exige saber desde qué sitio se embebe el video; sin esto puede negarse a reproducirlo
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      // Un iframe no puede ir dentro de un <a> (sería un elemento interactivo dentro de otro),
+      // así que reemplazamos el link entero por un contenedor nuevo.
+      const contenedor = document.createElement('div');
+      contenedor.className = 'video';
+      const tituloVisible = document.createElement('span');
+      tituloVisible.className = 'video-titulo';
+      tituloVisible.textContent = titulo;
+      contenedor.append(iframe, tituloVisible);
+
+      enlace.replaceWith(contenedor);
+      iframe.focus(); // quien navega con teclado queda dentro del reproductor
+    });
+  });
+}
+
+iniciarVideos();

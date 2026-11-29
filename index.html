@@ -241,37 +241,66 @@
     </section>
 
     <!-- 6. YOUTUBE
-         Sin iframes: cada video es un link con su miniatura (unos 15 KB contra unos 500 KB de un iframe).
-         Si no hay JavaScript, el link abre YouTube y funciona igual. -->
+         Cada video es un link con su miniatura (~15 KB, contra ~500 KB de un iframe).
+         Sin JavaScript, el link abre YouTube. Con JS (js/main.js), al hacer clic
+         la miniatura se reemplaza por el reproductor, sin salir de la página. -->
     <section class="videos" aria-labelledby="videos-titulo">
       <div class="videos-intro">
-        <p class="etiqueta">En mi canal</p>
+        <!-- Ícono de YouTube: Simple Icons (CC0), en versión monocromática
+             (la marca permite rojo o monocromo; el rojo rompía la paleta) -->
+        <span class="videos-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </span>
+        <p class="etiqueta">Mi canal de YouTube</p>
         <h2 id="videos-titulo">Meditaciones <em>guiadas</em></h2>
-        <a class="enlace-flecha" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">Ver el canal completo</a>
+        <!-- TEXTO PROVISORIO -->
+        <p class="videos-bajada">Para acompañarte desde casa, cuando lo necesites.</p>
       </div>
+
       <ul class="videos-lista">
-        <!-- Último video publicado (16/09/2026) -->
+        <!-- Último video publicado (16/09/2026): va primero y en grande -->
         <li>
           <a class="video" href="https://www.youtube.com/watch?v=wdydXcM0Qbg" target="_blank" rel="noopener" data-video-id="wdydXcM0Qbg">
-            <img src="https://i.ytimg.com/vi/wdydXcM0Qbg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-miniatura">
+              <img src="https://i.ytimg.com/vi/wdydXcM0Qbg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+            </span>
             <span class="video-titulo">Ejercicio de alineación emocional</span>
           </a>
         </li>
         <!-- Más visto -->
         <li>
           <a class="video" href="https://www.youtube.com/watch?v=EjNZIzhJ-Fs" target="_blank" rel="noopener" data-video-id="EjNZIzhJ-Fs">
-            <img src="https://i.ytimg.com/vi/EjNZIzhJ-Fs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-miniatura">
+              <img src="https://i.ytimg.com/vi/EjNZIzhJ-Fs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+            </span>
             <span class="video-titulo">Toma de los padres y desapego de mandatos</span>
           </a>
         </li>
         <!-- Segundo más visto -->
         <li>
           <a class="video" href="https://www.youtube.com/watch?v=e4QJiSifYso" target="_blank" rel="noopener" data-video-id="e4QJiSifYso">
-            <img src="https://i.ytimg.com/vi/e4QJiSifYso/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-miniatura">
+              <img src="https://i.ytimg.com/vi/e4QJiSifYso/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+            </span>
             <span class="video-titulo">Abraza tu ansiedad y libera el control</span>
           </a>
         </li>
       </ul>
+
+      <!-- Tarjeta del canal: toda la tarjeta es un solo link -->
+      <a class="canal" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">
+        <span class="canal-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </span>
+        <span class="canal-texto">
+          <span class="canal-nombre">Centro Holístico Shivani</span>
+          <span class="canal-usuario">@vivigenson3229</span>
+        </span>
+        <span class="canal-accion">Suscribirme</span>
+      </a>
     </section>
 
     <!-- 7. CIERRE: los pasos, resumidos en una línea -->

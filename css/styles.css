@@ -1115,3 +1115,350 @@ a:hover {
     justify-self: end;
   }
 }
+
+
+/* 16. VIDEOS DE YOUTUBE ----------------------------------------------
+   Encabezado CENTRADO: el resto de las secciones van a la izquierda;
+   centrar esta cambia el ritmo de la página justo antes del cierre. */
+.videos {
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+}
+
+.videos-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--espacio-16);
+  text-align: center;
+}
+
+/* La etiqueta centrada lleva línea a los dos lados */
+.videos-intro .etiqueta::after {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado);
+}
+
+.videos-icono {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--espacio-6);
+  border: 1px solid rgb(166 134 96 / 0.5);
+  border-radius: 50%;
+  color: var(--color-texto);
+}
+
+.videos-icono svg,
+.canal-icono svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+}
+
+.videos-intro h2 {
+  margin-bottom: var(--espacio-4);
+}
+
+.videos-bajada {
+  color: var(--color-texto-suave);
+}
+
+/* Celular: CARRUSEL horizontal con scroll-snap.
+   Cada tarjeta ocupa el 82%: el borde de la siguiente asoma y avisa que hay más.
+   scroll-snap: al soltar el dedo, la tarjeta se "acomoda" sola. Puro CSS. */
+.videos-lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: var(--espacio-4);
+  margin-inline: calc(var(--margen-x) * -1); /* el carrusel llega a los bordes de la pantalla */
+  padding: 0 var(--margen-x) var(--espacio-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margen-x);
+  scrollbar-width: none; /* oculta la barra de scroll (Firefox) */
+}
+
+.videos-lista::-webkit-scrollbar {
+  display: none; /* oculta la barra de scroll (Chrome / Safari) */
+}
+
+.videos-lista li {
+  scroll-snap-align: start;
+}
+
+.video {
+  display: block;
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.video-miniatura {
+  position: relative;
+  display: block;
+  overflow: hidden; /* el zoom de la imagen no se sale del recuadro */
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-cacao);
+}
+
+/* hqdefault viene en 4:3 con franjas negras: object-fit cover en 16:9 las recorta */
+.video-miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--filtro-foto);
+  transition: transform 1.2s var(--curva);
+}
+
+/* Botón de play: círculo fino con un triángulo dibujado con clip-path.
+   Va en la esquina inferior izquierda y no en el centro: en las miniaturas de
+   Viviana la figura meditando está justo en el medio, y el botón la tapaba. */
+.video-play {
+  position: absolute;
+  left: var(--espacio-4);
+  bottom: var(--espacio-4);
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgb(251 243 228 / 0.85);
+  border-radius: 50%;
+  background-color: rgb(43 35 29 / 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.4s var(--curva), transform 0.6s var(--curva);
+}
+
+.video-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.9rem;
+  height: 1.05rem;
+  translate: 0.12rem 0; /* un triángulo centrado "se ve" corrido: lo compensamos */
+  background-color: var(--color-fondo);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.video:hover .video-miniatura img {
+  transform: scale(1.05);
+}
+
+.video:hover .video-play {
+  background-color: var(--color-acento);
+  transform: scale(1.08);
+}
+
+.video-titulo {
+  display: block;
+  margin-top: var(--espacio-4);
+  font-family: var(--fuente-titulos);
+  font-size: var(--titulo-3);
+  line-height: 1.2;
+  transition: color 0.4s var(--curva);
+}
+
+.video:hover .video-titulo {
+  color: var(--color-acento);
+}
+
+/* Cuando el JS ya cargó el reproductor */
+.video-reproductor {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Tarjeta del canal: una fila con borde fino, toda clickeable */
+.canal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4) var(--espacio-6);
+  margin-top: var(--espacio-12);
+  padding: var(--espacio-6) clamp(1.25rem, 0.5rem + 2.5vw, 2rem);
+  border: 1px solid rgb(166 134 96 / 0.4);
+  text-decoration: none;
+  color: var(--color-texto);
+  transition: background-color 0.4s var(--curva), border-color 0.4s var(--curva);
+}
+
+.canal:hover {
+  background-color: var(--color-marfil);
+  border-color: var(--color-dorado);
+  color: var(--color-texto);
+}
+
+.canal-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+.canal-texto {
+  display: grid;
+  flex: 1;
+  min-width: 11rem;
+}
+
+.canal-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); /* en celular entra en un renglón */
+  line-height: 1.2;
+}
+
+.canal-usuario {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* "Suscribirme →": mismo lenguaje que los links con flecha */
+.canal-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.canal-accion::after {
+  content: "→";
+  content: "→" / "";
+  letter-spacing: 0;
+  transition: transform 0.4s var(--curva);
+}
+
+.canal:hover .canal-accion::after {
+  transform: translateX(0.3rem);
+}
+
+/* Desktop: un video grande (el último) y dos chicos apilados al costado */
+@media (min-width: 56.25rem) {
+  .videos-lista {
+    grid-auto-flow: row;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--espacio-8) var(--espacio-8);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .videos-lista li:first-child {
+    grid-row: span 2;
+  }
+
+  /* Un escalón por debajo del h2 de la sección: no compiten */
+  .videos-lista li:first-child .video-titulo {
+    font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  .videos-lista li:not(:first-child) .video-titulo {
+    font-size: 1.375rem;
+  }
+
+  .videos-lista li:first-child .video-play {
+    left: var(--espacio-6);
+    bottom: var(--espacio-6);
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+}
+
+
+/* 17. CIERRE ------------------------------------------------------
+   Centrado, con el loto gigante de fondo: cierra la página con el mismo
+   motivo con el que abre el hero (como los dos extremos de un libro). */
+.cierre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--seccion-y) var(--margen-x);
+  background-color: var(--color-marfil);
+  text-align: center;
+}
+
+.cierre::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(48rem, 140%);
+  aspect-ratio: 180 / 106;
+  translate: -50% -50%;
+  background: url("../assets/logo/isotipo.svg") no-repeat center / contain;
+  opacity: 0.08;
+}
+
+.cierre .etiqueta::after {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado);
+}
+
+.cierre h2 {
+  margin-bottom: var(--espacio-12);
+}
+
+/* Pasos con contador de CSS: los números (01, 02, 03) los genera el navegador */
+.pasos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+  margin-bottom: var(--espacio-12);
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.pasos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-1);
+  counter-increment: paso;
+  color: var(--color-texto-suave);
+}
+
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+@media (min-width: 48rem) {
+  .pasos {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  /* Línea vertical fina entre paso y paso */
+  .pasos li {
+    padding-inline: var(--espacio-8);
+  }
+
+  .pasos li + li {
+    border-left: 1px solid rgb(166 134 96 / 0.4);
+  }
+}
