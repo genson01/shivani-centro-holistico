@@ -34,11 +34,57 @@
   <!-- defer: el JS se descarga en paralelo y se ejecuta cuando el HTML terminó de leerse.
        No bloquea la carga de la página y puede encontrar todos los elementos. -->
   <script src="js/main.js" defer></script>
+
+  <!-- Script mínimo EN LÍNEA: corre antes de pintar la página, así no hay parpadeo.
+       1) Marca que hay JS: recién ahí el CSS oculta lo que se va a animar.
+       2) Si la bienvenida ya se vio en esta visita, la saltea.
+       3) Red de seguridad: si main.js no carga en 3 s, saca la clase "js"
+          y todo se muestra. El contenido nunca puede quedar invisible. -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('portada-vista')) document.documentElement.classList.add('portada-vista');
+    } catch (e) {}
+    setTimeout(function () {
+      if (!window.shivaniListo) document.documentElement.classList.remove('js');
+    }, 3000);
+  </script>
 </head>
 <body>
   <!-- Accesibilidad: quien navega con teclado puede saltear el menú.
        Va primero en el HTML; con CSS queda oculto hasta que recibe foco. -->
   <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- 0. PORTADA DE BIENVENIDA
+       Es parte de la página (no tapa ni bloquea el scroll): al bajar, el loto
+       crece y se desvanece, y se "entra" al sitio.
+       aria-hidden: es decoración pura; la marca ya está en el header. -->
+  <div class="portada" aria-hidden="true">
+    <div class="portada-contenido">
+      <div class="portada-loto">
+        <!-- Los mismos pétalos del isotipo. pathLength="1" normaliza el largo de cada
+             trazo a 1, así la animación de "dibujarse" es igual para todos los pétalos. -->
+        <svg viewBox="10 8 180 106" focusable="false">
+          <path pathLength="1" style="--i: 0" d="M100 100 C70 100 44 84 32 56 C58 60 86 76 100 100 Z"/>
+          <path pathLength="1" style="--i: 1" d="M100 100 C130 100 156 84 168 56 C142 60 114 76 100 100 Z"/>
+          <path pathLength="1" style="--i: 2" d="M100 100 C76 90 60 64 64 32 C82 46 97 70 100 100 Z"/>
+          <path pathLength="1" style="--i: 3" d="M100 100 C124 90 140 64 136 32 C118 46 103 70 100 100 Z"/>
+          <path pathLength="1" style="--i: 4" d="M100 100 C80 76 82 40 100 12 C118 40 120 76 100 100 Z"/>
+          <path pathLength="1" style="--i: 5" d="M100 100 C78 110 44 110 14 97 C44 87 78 89 100 100 Z"/>
+          <path pathLength="1" style="--i: 6" d="M100 100 C122 110 156 110 186 97 C156 87 122 89 100 100 Z"/>
+        </svg>
+        <!-- Destellos alrededor del loto, como en el logo original -->
+        <span class="destello" style="--x: 8%;  --y: 18%; --d: 0s"></span>
+        <span class="destello" style="--x: 88%; --y: 8%;  --d: 0.9s"></span>
+        <span class="destello" style="--x: 96%; --y: 62%; --d: 1.7s"></span>
+        <span class="destello" style="--x: 2%;  --y: 74%; --d: 2.4s"></span>
+        <span class="destello" style="--x: 52%; --y: -14%; --d: 3.1s"></span>
+      </div>
+      <p class="portada-nombre">Shivani</p>
+      <p class="portada-bajada">Centro Holístico</p>
+    </div>
+    <p class="portada-indicacion">Deslizá para entrar</p>
+  </div>
 
   <!-- 1. HEADER -->
   <header class="header">
@@ -71,23 +117,23 @@
         <!-- hgroup: agrupa el título con su frase. El h1 lleva la búsqueda (qué + dónde)
              y la frase emocional va como párrafo, sin competir como otro título. -->
         <hgroup>
-          <p class="etiqueta">Un espacio para volver a vos</p>
+          <p class="etiqueta" data-revelar>Un espacio para volver a vos</p>
           <!-- <em>: la palabra en cursiva dorada, la firma tipográfica del sitio -->
-          <h1 id="hero-titulo">Terapias <em>holísticas</em> en Tandil y online</h1>
+          <h1 id="hero-titulo" data-revelar style="--retraso: 1">Terapias <em>holísticas</em> en Tandil y online</h1>
         </hgroup>
         <!-- TEXTO PROVISORIO: lo define Viviana -->
-        <p class="hero-bajada">
+        <p class="hero-bajada" data-revelar style="--retraso: 2">
           Soy Viviana. Te acompaño en sesiones individuales, talleres y cursos
           para que reconectes con tu energía y tu bienestar.
         </p>
-        <div class="hero-acciones">
+        <div class="hero-acciones" data-revelar style="--retraso: 3">
           <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
             Pedir turno por WhatsApp
           </a>
           <a class="boton boton-secundario" href="terapias.html">Ver terapias</a>
         </div>
         <!-- Reemplaza la sección "Modalidades": la misma información en una línea -->
-        <ul class="hero-modalidades" aria-label="Modalidades">
+        <ul class="hero-modalidades" aria-label="Modalidades" data-revelar style="--retraso: 4">
           <li>Presencial en Tandil</li>
           <li>Online</li>
           <li>Cursos con certificado</li>
@@ -151,7 +197,7 @@
 
     <!-- 3. CONSTELACIONES: la sección cacao, el momento "premium" -->
     <section class="constelaciones" aria-labelledby="constelaciones-titulo">
-      <div class="constelaciones-visual">
+      <div class="constelaciones-visual" data-revelar="imagen">
         <img src="assets/img/constelaciones-munecos-600.jpg"
              srcset="assets/img/constelaciones-munecos-600.jpg 600w,
                      assets/img/constelaciones-munecos-880.jpg 880w"
@@ -161,7 +207,7 @@
              alt="Muñecos de madera agrupados como una familia sobre un disco, junto a un loto de cristal">
 
       </div>
-      <div class="constelaciones-texto">
+      <div class="constelaciones-texto" data-revelar style="--retraso: 1">
         <p class="etiqueta">La más elegida</p>
         <h2 id="constelaciones-titulo">Constelaciones <em>familiares</em></h2>
         <!-- TEXTO PROVISORIO: lo define Viviana -->
@@ -180,34 +226,34 @@
          <details>/<summary> son nativos: se abren sin JavaScript, funcionan con teclado
          y el lector de pantalla anuncia "contraído / expandido". -->
     <section class="terapias" aria-labelledby="terapias-titulo">
-      <div class="terapias-intro">
+      <div class="terapias-intro" data-revelar>
         <p class="etiqueta">Sesiones individuales</p>
         <h2 id="terapias-titulo">Terapias para <em>cada</em> proceso</h2>
         <a class="enlace-flecha" href="terapias.html">Ver todas las terapias</a>
       </div>
       <div class="indice">
-        <details class="indice-item">
+        <details class="indice-item" data-revelar style="--retraso: 0">
           <summary><span class="indice-numero">01</span> Energéticas</summary>
           <div class="indice-contenido">
             <p>Reiki · Limpieza energética · Munay Ki · Iniciaciones y apertura</p>
             <a class="enlace-flecha" href="terapias.html#energeticas">Ver terapias energéticas</a>
           </div>
         </details>
-        <details class="indice-item">
+        <details class="indice-item" data-revelar style="--retraso: 1">
           <summary><span class="indice-numero">02</span> Mente e inconsciente</summary>
           <div class="indice-contenido">
             <p>Hipnosis · Biodecodificación · 9 niveles lógicos · Regresiones a vidas pasadas</p>
             <a class="enlace-flecha" href="terapias.html#mente">Ver terapias de mente e inconsciente</a>
           </div>
         </details>
-        <details class="indice-item">
+        <details class="indice-item" data-revelar style="--retraso: 2">
           <summary><span class="indice-numero">03</span> Sanación emocional</summary>
           <div class="indice-contenido">
             <p>Sanar el niño interior · Sanación del útero</p>
             <a class="enlace-flecha" href="terapias.html#sanacion">Ver terapias de sanación emocional</a>
           </div>
         </details>
-        <details class="indice-item">
+        <details class="indice-item" data-revelar style="--retraso: 3">
           <summary><span class="indice-numero">04</span> Guía y práctica</summary>
           <div class="indice-contenido">
             <p>Tarot · Meditación · Yoga</p>
@@ -220,7 +266,7 @@
     <!-- 5. VIVIANA + FORMACIONES -->
     <section class="viviana" aria-labelledby="viviana-titulo">
       <!-- PENDIENTE: reemplazar por la foto de Viviana cuando esté -->
-      <img class="viviana-imagen"
+      <img class="viviana-imagen" data-revelar="imagen"
            src="assets/img/detalle-altar-600.jpg"
            srcset="assets/img/detalle-altar-600.jpg 600w,
                    assets/img/detalle-altar-720.jpg 720w"
@@ -228,7 +274,7 @@
            width="720" height="900"
            loading="lazy"
            alt="Altar del espacio con un buda, una vela y una planta">
-      <div class="viviana-texto">
+      <div class="viviana-texto" data-revelar style="--retraso: 1">
         <p class="etiqueta">Quién te acompaña</p>
         <h2 id="viviana-titulo">Hola, soy <em>Viviana</em></h2>
         <!-- TEXTO PROVISORIO: lo escribe Viviana -->
@@ -245,7 +291,7 @@
          Sin JavaScript, el link abre YouTube. Con JS (js/main.js), al hacer clic
          la miniatura se reemplaza por el reproductor, sin salir de la página. -->
     <section class="videos" aria-labelledby="videos-titulo">
-      <div class="videos-intro">
+      <div class="videos-intro" data-revelar>
         <!-- Ícono de YouTube: Simple Icons (CC0), en versión monocromática
              (la marca permite rojo o monocromo; el rojo rompía la paleta) -->
         <span class="videos-icono" aria-hidden="true">
@@ -259,7 +305,7 @@
 
       <ul class="videos-lista">
         <!-- Último video publicado (16/09/2026): va primero y en grande -->
-        <li>
+        <li data-revelar style="--retraso: 0">
           <a class="video" href="https://www.youtube.com/watch?v=wdydXcM0Qbg" target="_blank" rel="noopener" data-video-id="wdydXcM0Qbg">
             <span class="video-miniatura">
               <img src="https://i.ytimg.com/vi/wdydXcM0Qbg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
@@ -269,7 +315,7 @@
           </a>
         </li>
         <!-- Más visto -->
-        <li>
+        <li data-revelar style="--retraso: 1">
           <a class="video" href="https://www.youtube.com/watch?v=EjNZIzhJ-Fs" target="_blank" rel="noopener" data-video-id="EjNZIzhJ-Fs">
             <span class="video-miniatura">
               <img src="https://i.ytimg.com/vi/EjNZIzhJ-Fs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
@@ -279,7 +325,7 @@
           </a>
         </li>
         <!-- Segundo más visto -->
-        <li>
+        <li data-revelar style="--retraso: 2">
           <a class="video" href="https://www.youtube.com/watch?v=e4QJiSifYso" target="_blank" rel="noopener" data-video-id="e4QJiSifYso">
             <span class="video-miniatura">
               <img src="https://i.ytimg.com/vi/e4QJiSifYso/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
@@ -291,7 +337,7 @@
       </ul>
 
       <!-- Tarjeta del canal: toda la tarjeta es un solo link -->
-      <a class="canal" href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">
+      <a class="canal" data-revelar href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">
         <span class="canal-icono" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </span>
@@ -305,15 +351,15 @@
 
     <!-- 7. CIERRE: los pasos, resumidos en una línea -->
     <section class="cierre" aria-labelledby="cierre-titulo">
-      <p class="etiqueta">El primer paso</p>
-      <h2 id="cierre-titulo">Escribime y <em>coordinamos</em></h2>
+      <p class="etiqueta" data-revelar>El primer paso</p>
+      <h2 id="cierre-titulo" data-revelar style="--retraso: 1">Escribime y <em>coordinamos</em></h2>
       <!-- <ol>: el orden importa -->
       <ol class="pasos">
-        <li>Me contás qué buscás</li>
-        <li>Elegimos terapia y modalidad</li>
-        <li>Nos encontramos</li>
+        <li data-revelar style="--retraso: 2">Me contás qué buscás</li>
+        <li data-revelar style="--retraso: 3">Elegimos terapia y modalidad</li>
+        <li data-revelar style="--retraso: 4">Nos encontramos</li>
       </ol>
-      <a class="boton boton-principal" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+      <a class="boton boton-principal" data-revelar style="--retraso: 5" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
         Escribime por WhatsApp
       </a>
     </section>
@@ -321,35 +367,51 @@
 
   <!-- 10. FOOTER -->
   <footer class="footer">
-    <a class="marca" href="index.html">
-      <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
-      <span class="marca-nombre">Shivani</span>
-      <span class="marca-bajada">Centro Holístico</span>
-    </a>
+    <div class="footer-superior">
+      <div class="footer-marca">
+        <a class="marca" href="index.html">
+          <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
+          <span class="marca-nombre">Shivani</span>
+          <span class="marca-bajada">Centro Holístico</span>
+        </a>
+        <p class="footer-frase">Un espacio para volver a vos.</p>
+      </div>
 
-    <nav aria-label="Pie de página">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="sobre-mi.html">Sobre mí</a></li>
-        <li><a href="terapias.html">Terapias</a></li>
-        <li><a href="formaciones.html">Formaciones</a></li>
-      </ul>
-    </nav>
+      <nav class="footer-columna" aria-labelledby="footer-navegacion">
+        <h2 class="footer-titulo" id="footer-navegacion">Navegación</h2>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="terapias.html">Terapias</a></li>
+          <li><a href="formaciones.html">Formaciones</a></li>
+        </ul>
+      </nav>
 
-    <ul class="redes">
-      <li><a href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">YouTube</a></li>
-      <!-- PENDIENTE: usuario de Instagram -->
-      <li><a href="https://wa.me/5492494467049" target="_blank" rel="noopener">WhatsApp</a></li>
-    </ul>
+      <div class="footer-columna">
+        <h2 class="footer-titulo">Contacto</h2>
+        <ul class="redes">
+          <li><a href="https://wa.me/5492494467049" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">YouTube</a></li>
+          <!-- PENDIENTE: usuario de Instagram -->
+        </ul>
+      </div>
 
-    <address>Sesiones presenciales en Tandil, Buenos Aires, y online por videollamada.</address>
+      <div class="footer-columna">
+        <h2 class="footer-titulo">Dónde</h2>
+        <address>
+          Presencial en Tandil, Buenos Aires.<br>
+          Online por videollamada.
+        </address>
+      </div>
+    </div>
 
-    <p class="aviso">
-      Las terapias holísticas acompañan procesos personales y no reemplazan
-      tratamientos médicos, psicológicos ni psiquiátricos.
-    </p>
-
-    <p><small>© 2026 Shivani Centro Holístico</small></p>
+    <div class="footer-inferior">
+      <p class="aviso">
+        Las terapias holísticas acompañan procesos personales y no reemplazan
+        tratamientos médicos, psicológicos ni psiquiátricos.
+      </p>
+      <p class="copy"><small>© 2026 Shivani Centro Holístico</small></p>
+    </div>
   </footer>
 
   <!-- 11. BOTÓN FLOTANTE: fuera del footer porque es de toda la página -->

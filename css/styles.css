@@ -445,28 +445,31 @@ a:hover {
 }
 
 
-/* 8. FOOTER -------------------------------------------------- */
+/* 8. FOOTER --------------------------------------------------
+   Mismo ancho de contenido que las secciones (antes arrancaba más a la izquierda),
+   columnas con títulos chicos en mayúscula y links sin subrayado: la línea
+   aparece al pasar el mouse, como en el resto del sitio. */
 .footer {
-  display: grid;
-  gap: var(--espacio-8);
-  /* abajo: espacio extra para que el botón flotante no tape el texto */
-  padding: var(--espacio-12) var(--espacio-4) calc(var(--espacio-16) + var(--espacio-8));
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2)
+    calc(var(--espacio-16) + var(--espacio-8)); /* abajo: lugar para el botón flotante */
   background-color: var(--color-fondo-oscuro);
   color: var(--color-fondo);
   font-size: var(--texto-sm);
 }
 
-.footer a {
-  color: var(--color-fondo);
+/* Celular: Navegación y Contacto lado a lado (2 columnas); la marca y "Dónde"
+   a todo el ancho. En una sola columna, el footer quedaba larguísimo. */
+.footer-superior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-12) var(--espacio-6);
+  padding-bottom: var(--espacio-12);
+  border-bottom: 1px solid rgb(251 243 228 / 0.12);
 }
 
-.footer a:hover {
-  color: var(--color-claro-sobre-oscuro);
-}
-
-/* El contorno de foco dorado oscuro no se ve sobre fondo oscuro: lo aclaramos */
-.footer :focus-visible {
-  outline-color: var(--color-claro-sobre-oscuro);
+.footer-marca,
+.footer-columna:last-child {
+  grid-column: 1 / -1;
 }
 
 .footer .marca-nombre {
@@ -477,60 +480,92 @@ a:hover {
   color: var(--color-suave-sobre-oscuro);
 }
 
+.footer-frase {
+  margin-top: var(--espacio-6);
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-claro-sobre-oscuro);
+}
+
+/* Los h2 del footer no son títulos grandes: son etiquetas de columna */
+.footer-titulo {
+  margin-bottom: var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-claro-sobre-oscuro);
+}
+
 .footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-1);
   padding: 0;
   list-style: none;
 }
 
+/* Links: sin subrayado; la línea se dibuja al pasar el mouse */
 .footer ul a {
   display: inline-block;
-  padding-block: var(--espacio-2); /* agranda la zona táctil sin cambiar el diseño */
+  padding-block: var(--espacio-2); /* zona táctil más grande */
+  text-decoration: none;
+  color: var(--color-fondo);
+  background: linear-gradient(currentColor, currentColor) no-repeat left 80% / 0 1px;
+  transition: background-size 0.5s var(--curva), color 0.3s var(--curva);
+}
+
+.footer ul a:hover {
+  color: var(--color-claro-sobre-oscuro);
+  background-size: 100% 1px;
+}
+
+/* El contorno de foco dorado oscuro no se ve sobre fondo oscuro: lo aclaramos */
+.footer :focus-visible {
+  outline-color: var(--color-claro-sobre-oscuro);
 }
 
 .footer address {
   font-style: normal; /* el navegador pone <address> en cursiva por defecto */
+  line-height: 1.9;
+  color: var(--color-suave-sobre-oscuro);
 }
 
-.footer .aviso {
-  padding-top: var(--espacio-6);
-  border-top: 1px solid rgb(251 243 228 / 0.15);
+.footer-inferior {
+  display: grid;
+  gap: var(--espacio-4);
+  padding-top: var(--espacio-8);
   font-size: 0.8125rem;
   color: var(--color-suave-sobre-oscuro);
 }
 
 .footer small {
-  font-size: 0.8125rem;
-  color: var(--color-suave-sobre-oscuro);
+  font-size: inherit;
 }
 
 @media (min-width: 56.25rem) {
-  /* grid-template-areas: el layout se "dibuja" con nombres */
   .footer {
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-template-areas:
-      "marca     menu  redes"
-      "direccion menu  redes"
-      "aviso     aviso aviso"
-      "copy      copy  copy";
-    column-gap: var(--espacio-12);
-    padding-inline: var(--espacio-8);
-    padding-bottom: var(--espacio-8);
+    padding-bottom: var(--espacio-12);
   }
 
-  .footer .marca       { grid-area: marca; }
-  .footer nav          { grid-area: menu; }
-  .footer .redes       { grid-area: redes; }
-  .footer address      { grid-area: direccion; }
-  .footer .aviso       { grid-area: aviso; }
-  .footer > p:last-child { grid-area: copy; }
+  /* La marca ocupa el doble que cada columna */
+  .footer-superior {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
 
-  /* en desktop las listas del footer van en columna */
-  .footer nav ul,
-  .footer .redes {
-    flex-direction: column;
+  .footer-marca,
+  .footer-columna:last-child {
+    grid-column: auto;
+  }
+
+  /* Aviso a la izquierda, copyright a la derecha */
+  .footer-inferior {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--espacio-12);
   }
 }
 
@@ -1460,5 +1495,266 @@ a:hover {
 
   .pasos li + li {
     border-left: 1px solid rgb(166 134 96 / 0.4);
+  }
+}
+
+
+/* 18. PORTADA DE BIENVENIDA -----------------------------------------
+   Primera pantalla: el loto se dibuja en dorado, lo recorre un brillo y
+   aparecen destellos. Al scrollear, JS actualiza --progreso (de 0 a 1):
+   el loto crece, sube más lento que la página (profundidad) y se desvanece. */
+.portada {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh; /* svh: alto real visible en celular (sin contar la barra del navegador) */
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--color-marfil), var(--color-fondo) 70%);
+}
+
+/* Si ya se vio en esta visita, no se muestra */
+.portada-vista .portada {
+  display: none;
+}
+
+.portada-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* El scroll la agranda, la baja un poco (va más lento que la página) y la apaga */
+  transform: translateY(calc(var(--progreso, 0) * 25vh)) scale(calc(1 + var(--progreso, 0) * 0.35));
+  opacity: calc(1 - var(--progreso, 0) * 1.6);
+}
+
+.portada-loto {
+  position: relative;
+  width: clamp(12rem, 8rem + 20vw, 20rem);
+  aspect-ratio: 180 / 106;
+  margin-bottom: var(--espacio-8);
+}
+
+.portada-loto svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Sin JS: el loto se ve completo, igual que el isotipo */
+.portada-loto path {
+  fill: var(--color-fondo);
+  stroke: var(--color-dorado);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* Halo dorado detrás del loto, que "respira" */
+.portada-loto::before {
+  content: "";
+  position: absolute;
+  inset: -45% -20%;
+  /* Dorado CLARO y cálido: un dorado oscuro con transparencia sobre crema se veía gris, como una sombra */
+  background: radial-gradient(closest-side, rgb(240 214 160 / 0.55), rgb(250 232 196 / 0.25) 60%, transparent);
+  animation: respirar 5s ease-in-out infinite alternate;
+}
+
+/* El BRILLO: una franja de luz dorada que cruza el loto.
+   mask-image con el mismo isotipo: la franja solo se ve DENTRO de la forma del loto. */
+.portada-loto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    transparent 35%,
+    rgb(201 168 118 / 0.85) 46%,
+    rgb(255 246 225 / 0.95) 50%,
+    rgb(201 168 118 / 0.85) 54%,
+    transparent 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  -webkit-mask: url("../assets/logo/isotipo.svg") center / contain no-repeat;
+  mask: url("../assets/logo/isotipo.svg") center / contain no-repeat;
+}
+
+.destello {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--color-dorado);
+  /* estrella de 4 puntas dibujada con clip-path */
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+
+.portada-nombre {
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  margin-right: -0.22em; /* compensa el espaciado de la última letra: centrado óptico */
+}
+
+.portada-bajada {
+  margin-top: var(--espacio-4);
+  margin-right: -0.42em;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* "Deslizá para entrar" con una línea que baja, invitando a scrollear */
+.portada-indicacion {
+  position: absolute;
+  bottom: var(--espacio-8);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  opacity: calc(1 - var(--progreso, 0) * 4);
+}
+
+.portada-indicacion::after {
+  content: "";
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(var(--color-dorado), transparent);
+}
+
+/* --- Animaciones: solo con JS y si la persona no pidió reducir el movimiento --- */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1) Cada pétalo se DIBUJA: el trazo empieza "oculto" (dashoffset 1 = todo el largo)
+        y se revela. Escalonado con --i. Después se rellena. */
+  .js .portada-loto path {
+    fill: transparent;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      dibujar 1.8s var(--curva) forwards,
+      rellenar 1s ease forwards;
+    animation-delay:
+      calc(0.2s + var(--i) * 0.12s),
+      calc(1.5s + var(--i) * 0.06s);
+  }
+
+  /* 2) El brillo cruza el loto al terminar de dibujarse, y se repite cada tanto */
+  .js .portada-loto::after {
+    animation: brillo 7s ease-in-out 2.1s infinite;
+  }
+
+  /* 3) Los destellos titilan, cada uno a su ritmo */
+  .js .destello {
+    animation: titilar 4s ease-in-out infinite;
+    animation-delay: calc(2s + var(--d));
+  }
+
+  /* 4) Nombre, bajada e indicación aparecen después del loto */
+  .js .portada-nombre,
+  .js .portada-bajada {
+    animation: aparecer 1.4s var(--curva) both;
+    animation-delay: 1.3s;
+  }
+
+  .js .portada-bajada {
+    animation-delay: 1.6s;
+  }
+
+  .js .portada-indicacion {
+    animation: aparecer-suave 1.2s ease both 2.6s;
+  }
+
+  .js .portada-indicacion::after {
+    animation: bajar 2.4s ease-in-out infinite 3s;
+    transform-origin: top;
+  }
+}
+
+/* Con "reducir movimiento": nada se mueve con el scroll */
+@media (prefers-reduced-motion: reduce) {
+  .portada-contenido,
+  .portada-indicacion {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rellenar {
+  to { fill: var(--color-fondo); }
+}
+
+@keyframes brillo {
+  0%   { background-position: 150% 0; }
+  35%  { background-position: -50% 0; }
+  100% { background-position: -50% 0; } /* el resto del ciclo, en pausa */
+}
+
+@keyframes titilar {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50%      { opacity: 0.9; transform: scale(1) rotate(45deg); }
+}
+
+@keyframes respirar {
+  from { opacity: 0.55; transform: scale(0.94); }
+  to   { opacity: 1;    transform: scale(1.06); }
+}
+
+@keyframes aparecer-suave {
+  from { opacity: 0; }
+}
+
+@keyframes bajar {
+  0%   { transform: scaleY(0); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+
+/* 19. APARICIÓN AL SCROLLEAR -------------------------------------------
+   JS agrega la clase .revelado cuando el elemento entra en pantalla.
+   - Por defecto: fundido + sube 2rem.
+   - data-revelar="imagen": se descubre como una cortina, de abajo hacia arriba.
+   - --retraso (0, 1, 2...): escalona elementos de un mismo grupo, 120 ms cada uno.
+   Todo depende de .js: sin JavaScript, el contenido se ve normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revelar] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 1s var(--curva),
+      transform 1.2s var(--curva);
+    transition-delay: calc(var(--retraso, 0) * 120ms);
+  }
+
+  .js [data-revelar="imagen"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0 0 0); /* recortada por completo desde arriba */
+    transition: clip-path 1.6s var(--curva);
+    transition-delay: calc(var(--retraso, 0) * 120ms);
+  }
+
+  .js [data-revelar].revelado {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-revelar="imagen"].revelado {
+    clip-path: inset(-10%); /* un poco más grande que la imagen: no corta el anillo ni la sombra */
   }
 }

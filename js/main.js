@@ -89,3 +89,65 @@ function iniciarVideos() {
 }
 
 iniciarVideos();
+
+
+/* PORTADA DE BIENVENIDA ------------------------------------------
+   Calcula cuánto se scrolleó la portada (0 = arriba de todo, 1 = ya salió)
+   y se lo pasa al CSS como --progreso. El CSS decide qué hacer con ese número. */
+function iniciarPortada() {
+  const portada = document.querySelector('.portada');
+  // Si no existe o está oculta (ya se vio en esta visita), no hay nada que hacer
+  if (!portada || portada.offsetHeight === 0) return;
+
+  let pendiente = false;
+
+  function actualizar() {
+    const progreso = Math.min(Math.max(window.scrollY / portada.offsetHeight, 0), 1);
+    portada.style.setProperty('--progreso', progreso.toFixed(3));
+
+    // Cuando la portada salió de pantalla, recordamos que ya se vio
+    if (progreso > 0.95) {
+      try { sessionStorage.setItem('portada-vista', '1'); } catch (e) { /* modo privado: no pasa nada */ }
+    }
+    pendiente = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(actualizar);
+    }
+  }, { passive: true });
+
+  actualizar();
+}
+
+iniciarPortada();
+
+
+/* APARICIÓN AL SCROLLEAR -----------------------------------------
+   IntersectionObserver avisa cuando un elemento entra en pantalla:
+   le agregamos .revelado (el CSS hace la animación) y dejamos de observarlo,
+   así la animación ocurre UNA sola vez. */
+function iniciarRevelado() {
+  const elementos = document.querySelectorAll('[data-revelar]');
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('revelado');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, {
+    threshold: 0.15,                 // cuando se ve al menos el 15% del elemento
+    rootMargin: '0px 0px -8% 0px',   // un poco antes del borde inferior: se ve "entrar"
+  });
+
+  elementos.forEach((elemento) => observador.observe(elemento));
+}
+
+iniciarRevelado();
+
+// Aviso para la red de seguridad del <head>: el JS cargó bien
+window.shivaniListo = true;
