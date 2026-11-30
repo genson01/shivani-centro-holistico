@@ -26,11 +26,13 @@ Sanar el niño interior · Munay Ki (chamanismo) · Iniciaciones y apertura ·
 Regresiones a vidas pasadas · Meditación / Yoga
 
 ## Mapa del sitio
-- `index.html`: hero con CTA a WhatsApp, resumen de servicios, videos de YouTube, cierre.
-- `sobre-mi.html`: historia, formación y enfoque.
-- `terapias.html`: sesiones individuales agrupadas por categoría, cómo es una sesión y preguntas frecuentes.
-- `formaciones.html`: talleres y cursos certificados.
+- `index.html`: bienvenida, hero con CTA a WhatsApp, constelaciones, índice de terapias por categoría, presentación de Viviana, videos de YouTube, cierre.
+- `formaciones.html`: trayectoria de Viviana (relato en slide + certificados), cursos con certificado y talleres grupales.
 - En todas las páginas: header, footer con redes y zona, botón flotante de WhatsApp.
+
+Páginas descartadas:
+- `sobre-mi.html`: su historia vive en Formaciones, junto a los certificados que la respaldan.
+- `terapias.html`: alcanza con el índice del inicio; el detalle de cada terapia se consulta por WhatsApp (cada categoría tiene su link con mensaje precargado).
 
 ## Decisiones técnicas
 | Decisión | Motivo |

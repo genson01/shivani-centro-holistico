@@ -363,8 +363,9 @@ a:hover {
 .header nav ul {
   display: flex;
   flex-wrap: wrap; /* red de seguridad: en pantallas muy angostas (320px) pasa a 2 renglones en vez de cortarse */
-  justify-content: space-between;
-  column-gap: var(--espacio-3);
+  /* Con 2 ítems, space-between los mandaba a los extremos con un hueco en el medio:
+     agrupados a la izquierda quedan alineados con el logo */
+  column-gap: var(--espacio-8);
   padding: 0;
   list-style: none;
 }
@@ -1130,12 +1131,6 @@ a:hover {
   color: var(--color-texto);
 }
 
-.viviana-enlaces {
-  display: grid;
-  gap: var(--espacio-1);
-  padding: 0;
-  list-style: none;
-}
 
 @media (min-width: 56.25rem) {
   .viviana {
@@ -1756,5 +1751,471 @@ a:hover {
 
   .js [data-revelar="imagen"].revelado {
     clip-path: inset(-10%); /* un poco más grande que la imagen: no corta el anillo ni la sombra */
+  }
+}
+
+
+/* 20. FORMACIONES ----------------------------------------------------
+   Composición en "sándwich": el mural se apoya sobre la banda cacao,
+   la banda cuenta la historia (el slide) y los diplomas, en arco,
+   salen de la banda por abajo. --solape es cuánto se meten las fotos
+   dentro de la banda: el mismo valor arriba y abajo. */
+.trayectoria,
+.cursos {
+  --solape: clamp(4rem, 2rem + 10vw, 10rem);
+}
+
+/* Encabezado de página interna: más bajo que el hero, así el mural
+   asoma enseguida y la persona entiende que hay algo para ver */
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(3rem, 2rem + 5vw, 6.5rem) var(--margen-x) var(--espacio-12);
+  text-align: center;
+}
+
+/* La etiqueta centrada lleva línea de los dos lados (igual que en el cierre) */
+.encabezado .etiqueta::after {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado);
+}
+
+.encabezado h1 {
+  max-width: 14ch;
+  margin-bottom: var(--espacio-6);
+}
+
+.encabezado-bajada {
+  max-width: 38ch;
+  font-size: var(--texto-lg);
+  color: var(--color-texto-suave);
+}
+
+/* EL MURAL. Las fotos de esta página ya vienen con el tono cálido
+   aplicado al exportarlas, por eso no llevan --filtro-foto (sería doble). */
+.trayectoria-mural {
+  position: relative;
+  z-index: 1; /* por encima de la banda cacao que viene después */
+  width: min(100% - 2 * var(--margen-x), 44rem);
+  margin: 0 auto calc(-1 * var(--solape));
+}
+
+/* Marco de línea fina, corrido hacia arriba y a la izquierda: la misma
+   familia de "marcos" del inicio (línea, anillo, bloque desfasado) */
+.trayectoria-mural::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--espacio-3)) var(--espacio-3) var(--espacio-3) calc(-1 * var(--espacio-3));
+  border: 1px solid rgb(166 134 96 / 0.55);
+  border-radius: calc(var(--radio) * 2);
+}
+
+.trayectoria-mural img {
+  position: relative;
+  width: 100%;
+  border-radius: calc(var(--radio) * 2);
+  /* Sombra larga y suave hacia abajo: la foto "flota" sobre el cacao */
+  box-shadow: 0 1.75rem 3.5rem -1.5rem rgb(43 35 29 / 0.5);
+}
+
+/* EL RELATO (slide) --------------------------------------------- */
+.relato {
+  /* --x: el mismo margen "inteligente" del resto del sitio, como variable,
+     porque lo usan la cabecera, la pista y la línea de tiempo */
+  --x: max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+  --ancho-capitulo: min(86%, 30rem);
+  --hueco: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  padding-block: calc(var(--solape) + var(--espacio-12)) calc(var(--solape) + var(--espacio-12));
+  background-color: var(--color-cacao);
+  color: var(--color-fondo);
+}
+
+.relato-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-8);
+  margin-bottom: var(--espacio-12);
+  padding-inline: var(--x);
+}
+
+.relato h2 {
+  color: var(--color-fondo);
+}
+
+.relato h2 em,
+.relato .etiqueta,
+.relato .enlace-flecha {
+  color: var(--color-claro-sobre-oscuro);
+}
+
+.relato .etiqueta::before {
+  background-color: var(--color-claro-sobre-oscuro);
+}
+
+.relato :focus-visible {
+  outline-color: var(--color-claro-sobre-oscuro);
+}
+
+/* OJO: display:flex le gana al atributo hidden (que es solo un display:none
+   del navegador). Sin esta regla, los controles se verían aun sin JS. */
+.relato-flechas[hidden],
+.relato-linea[hidden] {
+  display: none;
+}
+
+.relato-flechas {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+}
+
+.relato-flecha {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(217 188 140 / 0.45);
+  border-radius: 50%;
+  background: none;
+  font-size: 1.1rem;
+  color: var(--color-claro-sobre-oscuro);
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+
+.relato-flecha:hover {
+  background-color: var(--color-claro-sobre-oscuro);
+  color: var(--color-cacao);
+}
+
+/* aria-disabled en lugar de disabled: un botón disabled pierde el foco
+   y quien navega con teclado "se cae" al principio de la página */
+.relato-flecha[aria-disabled="true"] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.relato-contador {
+  min-width: 4.5ch;
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-suave-sobre-oscuro);
+}
+
+.relato-actual {
+  color: var(--color-claro-sobre-oscuro);
+}
+
+/* La pista: una fila que se desliza horizontalmente.
+   scroll-snap: al soltar, el capítulo más cercano "encaja" en su lugar.
+   scroll-snap-stop: always → un gesto avanza UN capítulo, no tres de golpe. */
+.relato-pista {
+  position: relative; /* referencia de offsetLeft para el JS */
+  display: flex;
+  gap: var(--hueco);
+  margin: 0;
+  padding: var(--espacio-2) 0 var(--espacio-6) var(--x);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* el gesto no "tira" de la página para atrás en el celular */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--x);
+}
+
+/* Con JS hay flechas y línea de tiempo: la barra de scroll sobra.
+   Sin JS la dejamos, porque es la pista de que se puede deslizar. */
+.js .relato-pista {
+  scrollbar-width: none;
+}
+
+.js .relato-pista::-webkit-scrollbar {
+  display: none;
+}
+
+/* Espacio al final para que el ÚLTIMO capítulo también pueda quedar
+   alineado a la izquierda (si no, el scroll termina antes). */
+.relato-pista::after {
+  content: "";
+  flex: 0 0 calc(100% - var(--ancho-capitulo) - var(--hueco));
+}
+
+.capitulo {
+  flex: 0 0 var(--ancho-capitulo);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding-top: var(--espacio-8);
+  border-top: 1px solid rgb(217 188 140 / 0.25);
+  transition: opacity 0.6s var(--curva), border-color 0.6s;
+}
+
+/* Los capítulos que no están activos quedan en penumbra:
+   se ve que hay más, sin competir con el que se está leyendo */
+.js .capitulo:not(.activo) {
+  opacity: 0.3;
+  cursor: pointer;
+}
+
+.js .capitulo.activo {
+  border-top-color: var(--color-claro-sobre-oscuro);
+}
+
+/* El dato grande: la parte que se lee primero, aun de pasada.
+   Siempre en dos renglones (número arriba, etiqueta abajo): así los 5 capítulos
+   quedan iguales, sea el dato un número corto (+10) o una palabra larga (Aprender). */
+.capitulo-dato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-6);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-suave-sobre-oscuro);
+}
+
+.capitulo-dato span {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.1; /* deja lugar a la "p" de Aprender, que baja de la línea */
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-claro-sobre-oscuro);
+}
+
+.capitulo h3 {
+  margin-bottom: var(--espacio-4);
+  font-size: var(--titulo-3);
+  color: var(--color-fondo);
+}
+
+.capitulo p:not(.capitulo-dato) {
+  max-width: 36ch;
+  color: var(--color-suave-sobre-oscuro);
+}
+
+.capitulo .enlace-flecha {
+  margin-top: var(--espacio-6);
+}
+
+/* Al volverse activo, el dato sube un poco: el capítulo "se presenta".
+   Se mueve el bloque entero (número + etiqueta): si se moviera solo el número,
+   a 6rem de tamaño bajaría tanto que pisaría la etiqueta. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .capitulo-dato {
+    transform: translateY(1rem);
+    transition: transform 0.9s var(--curva);
+  }
+
+  .js .capitulo.activo .capitulo-dato {
+    transform: none;
+  }
+}
+
+/* LÍNEA DE TIEMPO: 5 columnas iguales, un punto centrado en cada una.
+   La línea va del centro de la primera (10%) al centro de la última (90%)
+   y se llena con --avance (0 a 1), que calcula el JS mientras se desliza. */
+.relato-linea {
+  position: relative;
+  margin: var(--espacio-8) var(--x) 0;
+}
+
+.relato-progreso {
+  position: absolute;
+  top: 1.3rem; /* centro del punto: 1rem de padding + la mitad de 0.6rem */
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background-color: rgb(217 188 140 / 0.25);
+}
+
+/* El tramo lleno. Se anima con transform (scaleX) y no con width:
+   transform no obliga al navegador a recalcular el layout, es mucho más fluido. */
+.relato-progreso::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-claro-sobre-oscuro);
+  transform: scaleX(var(--avance, 0));
+  transform-origin: left;
+}
+
+.relato-hitos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relato-hitos button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 1rem 0 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-suave-sobre-oscuro);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+/* El punto */
+.relato-hitos button::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--color-claro-sobre-oscuro);
+  border-radius: 50%;
+  background-color: var(--color-cacao);
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.relato-hitos .pasado::before {
+  background-color: var(--color-claro-sobre-oscuro);
+}
+
+/* El actual: relleno y con un halo, como una pequeña luz */
+.relato-hitos [aria-current]::before {
+  background-color: var(--color-claro-sobre-oscuro);
+  box-shadow: 0 0 0 0.35rem rgb(217 188 140 / 0.2);
+}
+
+.relato-hitos [aria-current],
+.relato-hitos button:hover {
+  color: var(--color-claro-sobre-oscuro);
+}
+
+/* En celular no entran los nombres: quedan solo los puntos.
+   El texto sigue ahí (oculto a la vista) y es el nombre del botón
+   para los lectores de pantalla. */
+.relato-hitos span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .relato-hitos span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* CURSOS Y TALLERES ------------------------------------------------ */
+.cursos {
+  display: grid;
+  gap: var(--espacio-12);
+  padding: var(--espacio-12) max(var(--margen-x), (100% - var(--ancho-max)) / 2) var(--seccion-y);
+}
+
+/* Los diplomas, en ARCO: la foto es muy alta y angosta, como una puerta.
+   Sube y se mete en la banda cacao (cierra el "sándwich" del mural). */
+.cursos-visual {
+  position: relative;
+  z-index: 1;
+  width: min(70%, 18rem);
+  justify-self: center;
+  margin-top: calc(-1 * var(--solape) - var(--espacio-12));
+}
+
+.cursos-visual::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--espacio-3));
+  border: 1px solid rgb(166 134 96 / 0.55);
+  border-radius: 999px 999px 0 0;
+}
+
+.cursos-visual img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 11; /* apenas más bajo que la foto: no se corta ningún título */
+  object-fit: cover;
+  object-position: top;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 1.75rem 3.5rem -1.5rem rgb(43 35 29 / 0.5);
+}
+
+.cursos h2 {
+  margin-bottom: var(--espacio-6);
+}
+
+.cursos-bajada {
+  max-width: 36ch;
+  margin-bottom: var(--espacio-12);
+  font-size: var(--texto-lg);
+  color: var(--color-texto-suave);
+}
+
+.cursos-lista {
+  display: grid;
+  gap: var(--espacio-8);
+  margin: 0 0 var(--espacio-12);
+  padding: 0;
+  list-style: none;
+}
+
+.cursos-lista li {
+  padding-top: var(--espacio-6);
+  border-top: 1px solid rgb(166 134 96 / 0.35);
+}
+
+.cursos-lista h3 {
+  margin-bottom: var(--espacio-2);
+  font-size: var(--titulo-3);
+}
+
+.cursos-lista p {
+  max-width: 40ch;
+  color: var(--color-texto-suave);
+}
+
+@media (min-width: 56.25rem) {
+  .cursos {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+    gap: var(--espacio-24);
+  }
+
+  .cursos-visual {
+    width: 100%;
+    max-width: 20rem;
+    justify-self: end;
+  }
+
+  /* El texto arranca debajo de la banda; la foto, adentro */
+  .cursos-texto {
+    padding-top: var(--espacio-16);
+  }
+
+  .cursos-lista {
+    grid-template-columns: 1fr 1fr;
   }
 }
