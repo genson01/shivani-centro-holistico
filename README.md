@@ -170,7 +170,6 @@ GitHub Pages, publicando desde `main`, carpeta raíz. Cada merge a `main` actual
 - [x] Vista previa al compartir (`og:image`), con la URL de GitHub Pages
 - [ ] Dominio `centroholisticoshivani.com.ar`: NIC Argentina → DNS en Cloudflare → GitHub Pages
 - [ ] Cuando haya dominio: actualizar `og:url`, `og:image` y `canonical` (ver "Vista previa al compartir el link")
-- [ ] Usuario de Instagram (footer)
 - [ ] Foto de Viviana para la sección "Hola, soy Viviana"
 - [ ] Textos definitivos (comentarios PROVISORIO)
 - [ ] Cursos y talleres reales en Formaciones (comentarios PENDIENTE)

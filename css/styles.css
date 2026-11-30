@@ -2219,3 +2219,59 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+/* 21. INSTAGRAM EN EL CIERRE ----------------------------------------
+   Debajo del botón de WhatsApp, más chico y sin relleno: se ve, pero no le
+   compite al botón. El usuario va en otro renglón en celular (es largo). */
+.cierre-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 2.75rem; /* área táctil */
+  margin-top: var(--espacio-8);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+  color: var(--color-texto-suave);
+  transition: color 0.3s;
+}
+
+.cierre-instagram svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+/* Texto en dos renglones en celular: "O seguime en Instagram" / "@usuario" */
+.cierre-instagram > span {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.cierre-usuario {
+  font-weight: 500;
+  color: var(--color-acento);
+  /* línea que se dibuja al pasar el mouse, igual que .enlace-flecha */
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+  transition: background-size 0.5s var(--curva);
+}
+
+.cierre-instagram:hover {
+  color: var(--color-texto);
+}
+
+.cierre-instagram:hover .cierre-usuario {
+  background-size: 100% 1px;
+}
+
+@media (min-width: 30rem) {
+  .cierre-instagram > span {
+    display: inline;
+  }
+
+  .cierre-usuario {
+    margin-inline-start: 0.25em;
+  }
+}

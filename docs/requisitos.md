@@ -52,7 +52,7 @@ Primero `usuario.github.io`. Cuando el sitio esté terminado se compra un domini
 ## Contacto y redes
 - WhatsApp: +54 9 2494 467049 → `https://wa.me/5492494467049?text=...`
 - YouTube: https://www.youtube.com/@vivigenson3229
-- Instagram: pendiente
+- Instagram: [@centro.holistico.shivani](https://www.instagram.com/centro.holistico.shivani/)
 
 ## Identidad visual
 - Referencia de logo: `_originales/logo-referencia/` (imagen generada con IA: loto dorado + "SHIVANI / CENTRO HOLÍSTICO").
@@ -66,6 +66,6 @@ Primero `usuario.github.io`. Cuando el sitio esté terminado se compra un domini
 - [ ] Modalidad de cada terapia: presencial, online o ambas.
 - [ ] Qué se da como sesión y qué como taller o curso.
 - [x] Número de WhatsApp y canal de YouTube.
-- [ ] Usuario de Instagram.
+- [x] Usuario de Instagram.
 - [ ] Textos de la bio y de cada servicio.
 - [ ] Videos de YouTube a destacar.
