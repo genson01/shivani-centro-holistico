@@ -25,15 +25,21 @@
   --color-acento: #7A5C36;       /* dorado oscuro: links, botones, texto destacado (5.6:1) */
   --color-acento-hover: #5E4628;
   --color-dorado: #A68660;       /* dorado del logo: SOLO decoración (3.1:1, no alcanza para texto) */
-  --color-fondo: #FBF3E4;        /* crema */
-  --color-fondo-alt: #F3E6CF;    /* crema oscuro, para alternar secciones */
+  --color-fondo: #FBF3E4;        /* crema: fondo general */
+  --color-marfil: #FFFBF4;       /* más claro: secciones que "respiran" */
+  --color-arena: #EFE3CE;        /* más cálido: alterna secciones (acento 4.9:1, texto 10:1) */
   --color-blanco: #FFFFFF;
   --color-whatsapp: #128C7E;     /* verde oscuro de WhatsApp: el #25D366 con blanco no pasa (2:1) */
 
-  /* Footer oscuro (contrastes medidos sobre #3B3129) */
-  --color-fondo-oscuro: #3B3129;
-  --color-claro-sobre-oscuro: #E8D3AE;  /* 8.7:1 */
-  --color-suave-sobre-oscuro: #CBBBA3;  /* 6.7:1 */
+  /* Cacao: sección de constelaciones y footer (contrastes medidos sobre #2B231D) */
+  --color-cacao: #2B231D;
+  --color-claro-sobre-oscuro: #D9BC8C;  /* dorado claro: 8.5:1 */
+  --color-suave-sobre-oscuro: #CBBBA3;  /* 8.2:1 */
+  --color-fondo-oscuro: var(--color-cacao);
+
+  /* Tratamiento de color de las fotos: baja un poco la saturación y las
+     entibia, para que todas se sientan de la misma familia que la paleta */
+  --filtro-foto: saturate(0.82) sepia(0.08) contrast(1.02);
 
   /* Tipografías: siempre con alternativas por si la fuente no carga */
   --fuente-marca: "Cinzel", Georgia, serif;
@@ -42,12 +48,15 @@
 
   /* Escala tipográfica. clamp(mínimo, preferido, máximo): el tamaño
      crece con el ancho de pantalla, sin pasarse de los límites. */
+  --texto-xs: 0.75rem;     /* etiquetas en mayúscula */
   --texto-sm: 0.875rem;
   --texto-base: 1rem;
-  --texto-lg: 1.125rem;
-  --titulo-3: 1.5rem;
-  --titulo-2: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
-  --titulo-1: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --texto-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  /* Mucho contraste entre títulos y texto: es lo que crea jerarquía.
+     Cormorant es una letra chica de por sí; aguanta tamaños grandes. */
+  --titulo-3: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --titulo-2: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --titulo-1: clamp(3.1rem, 1.8rem + 5.4vw, 6rem);
 
   /* Espaciado: escala basada en 4px (0.25rem). Usar siempre estos valores
      da un ritmo visual parejo en todo el sitio. */
@@ -59,8 +68,14 @@
   --espacio-8: 2rem;
   --espacio-12: 3rem;
   --espacio-16: 4rem;
+  --espacio-24: 6rem;
 
-  --ancho-max: 72rem;   /* ~1150px: el contenido no se estira de más en pantallas anchas */
+  /* Aire entre secciones: crece con la pantalla. El espacio vacío es parte del diseño. */
+  --seccion-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --margen-x: clamp(1.25rem, 0.5rem + 4vw, 4rem); /* margen lateral de la página */
+
+  --ancho-max: 76rem;   /* ~1200px: el contenido no se estira de más en pantallas anchas */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1); /* aceleración suave para transiciones: arranca rápido y frena lento */
   --radio: 0.75rem;
   --radio-boton: 999px; /* bordes totalmente redondeados (forma de píldora) */
   --sombra: 0 2px 12px rgb(59 49 41 / 0.08);
@@ -109,27 +124,67 @@ input {
 body {
   font-family: var(--fuente-texto);
   font-size: var(--texto-base);
-  line-height: 1.6;
+  line-height: 1.75; /* interlineado amplio: el texto "respira" */
   color: var(--color-texto);
   background-color: var(--color-fondo);
+  -webkit-font-smoothing: antialiased; /* en Mac, letra más fina y nítida */
 }
 
+/* Títulos LIVIANOS: la elegancia viene de la contención, no del peso.
+   Con letra fina y tamaño grande, el título invita en lugar de gritar. */
 h1,
 h2,
 h3 {
   font-family: var(--fuente-titulos);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.015em; /* en tamaños grandes, las letras se ven más separadas: lo compensamos */
   color: var(--color-texto);
   text-wrap: balance; /* reparte las palabras parejo entre líneas */
 }
 
 h1 { font-size: var(--titulo-1); }
 h2 { font-size: var(--titulo-2); }
-h3 { font-size: var(--titulo-3); }
+h3 {
+  font-size: var(--titulo-3);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* La firma tipográfica: una palabra en cursiva dorada dentro de cada título */
+h1 em,
+h2 em {
+  font-style: italic;
+  color: var(--color-acento);
+}
 
 p {
   max-width: 65ch; /* ~65 caracteres por línea: más que eso cansa la lectura */
+  text-wrap: pretty; /* evita que la última línea quede con una sola palabra */
+}
+
+/* Etiqueta: texto chico en mayúsculas, muy espaciado, con una línea dorada adelante.
+   Se repite arriba de cada título: es uno de los detalles que unifican el sitio. */
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-6);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  /* En celular, menos espaciado: si no, una etiqueta de 5 palabras se parte en dos */
+  letter-spacing: clamp(0.16em, 0.1em + 0.5vw, 0.28em);
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.etiqueta::before {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado); /* decorativo: el dorado del logo alcanza */
 }
 
 a {
@@ -191,15 +246,37 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espacio-2);
-  min-height: 2.75rem; /* 44px: tamaño mínimo cómodo para tocar con el dedo */
-  padding: var(--espacio-3) var(--espacio-6);
-  border: 2px solid var(--color-acento);
+  gap: var(--espacio-3);
+  min-height: 3.25rem; /* 52px: cómodo para tocar con el dedo y con presencia */
+  padding: var(--espacio-3) clamp(1.25rem, 0.5rem + 2.5vw, 2rem);
+  border: 1px solid var(--color-acento);
   border-radius: var(--radio-boton);
-  font-weight: 600;
+  /* Mayúsculas chicas y espaciadas en lugar de negrita: elegante sin ser pesado.
+     El espaciado y el padding se achican en celular para que el texto no se parta. */
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: clamp(0.08em, 0.04em + 0.4vw, 0.14em);
+  white-space: nowrap;
+  text-transform: uppercase;
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.3s var(--curva), color 0.3s var(--curva), border-color 0.3s var(--curva);
+}
+
+/* Flecha en el botón principal: se desliza al pasar el mouse.
+   OJO: algunos lectores de pantalla SÍ leen el content de ::after.
+   La sintaxis "→" / "" le da un texto alternativo vacío: se ve pero no se lee.
+   La primera línea es el respaldo para navegadores que no entienden la segunda. */
+.boton-principal::after {
+  content: "→";
+  content: "→" / "";
+  font-size: 1.1em;
+  letter-spacing: 0;
+  transition: transform 0.4s var(--curva);
+}
+
+.boton-principal:hover::after {
+  transform: translateX(0.3rem);
 }
 
 .boton-principal {
@@ -274,7 +351,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-2) var(--espacio-4);
-  padding: var(--espacio-3) var(--espacio-4) 0;
+  padding: var(--espacio-4) var(--margen-x) 0;
   background-color: var(--color-fondo);
   border-bottom: 1px solid rgb(166 134 96 / 0.3); /* dorado del logo, translúcido: decorativo */
 }
@@ -296,11 +373,16 @@ a:hover {
   display: flex;
   align-items: center;
   min-height: 2.75rem; /* 44px para tocar con el dedo */
-  font-size: 0.8125rem; /* 13px: Montserrat es ancha; a 14px los 4 links no entran en 375px */
-  font-weight: 600;
+  /* Mismo lenguaje que las etiquetas: mayúscula chica y espaciada.
+     11px y poco espaciado en celular: en mayúsculas, Montserrat ocupa más */
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
   color: var(--color-texto);
+  transition: color 0.3s var(--curva);
 }
 
 .header nav a:hover {
@@ -331,8 +413,13 @@ a:hover {
     top: 0;
     z-index: 50;
     flex-wrap: nowrap;
-    padding: var(--espacio-3) var(--espacio-8);
-    box-shadow: var(--sombra);
+    gap: var(--espacio-8);
+    padding: var(--espacio-4) var(--margen-x);
+    /* fondo crema levemente translúcido + desenfoque: al hacer scroll,
+       el contenido se intuye por detrás del header (efecto "vidrio esmerilado") */
+    background-color: rgb(251 243 228 / 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .header nav {
@@ -345,37 +432,44 @@ a:hover {
   }
 
   .header nav a {
-    font-size: var(--texto-sm);
+    font-size: var(--texto-xs);
+    letter-spacing: 0.18em;
   }
 
   .boton-header {
     display: inline-flex;
+    min-height: 2.75rem;
+    padding-inline: var(--espacio-6);
+    font-size: 0.6875rem;
   }
 }
 
 
-/* 8. FOOTER -------------------------------------------------- */
+/* 8. FOOTER --------------------------------------------------
+   Mismo ancho de contenido que las secciones (antes arrancaba más a la izquierda),
+   columnas con títulos chicos en mayúscula y links sin subrayado: la línea
+   aparece al pasar el mouse, como en el resto del sitio. */
 .footer {
-  display: grid;
-  gap: var(--espacio-8);
-  /* abajo: espacio extra para que el botón flotante no tape el texto */
-  padding: var(--espacio-12) var(--espacio-4) calc(var(--espacio-16) + var(--espacio-8));
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2)
+    calc(var(--espacio-16) + var(--espacio-8)); /* abajo: lugar para el botón flotante */
   background-color: var(--color-fondo-oscuro);
   color: var(--color-fondo);
   font-size: var(--texto-sm);
 }
 
-.footer a {
-  color: var(--color-fondo);
+/* Celular: Navegación y Contacto lado a lado (2 columnas); la marca y "Dónde"
+   a todo el ancho. En una sola columna, el footer quedaba larguísimo. */
+.footer-superior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-12) var(--espacio-6);
+  padding-bottom: var(--espacio-12);
+  border-bottom: 1px solid rgb(251 243 228 / 0.12);
 }
 
-.footer a:hover {
-  color: var(--color-claro-sobre-oscuro);
-}
-
-/* El contorno de foco dorado oscuro no se ve sobre fondo oscuro: lo aclaramos */
-.footer :focus-visible {
-  outline-color: var(--color-claro-sobre-oscuro);
+.footer-marca,
+.footer-columna:last-child {
+  grid-column: 1 / -1;
 }
 
 .footer .marca-nombre {
@@ -386,60 +480,92 @@ a:hover {
   color: var(--color-suave-sobre-oscuro);
 }
 
+.footer-frase {
+  margin-top: var(--espacio-6);
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-claro-sobre-oscuro);
+}
+
+/* Los h2 del footer no son títulos grandes: son etiquetas de columna */
+.footer-titulo {
+  margin-bottom: var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-claro-sobre-oscuro);
+}
+
 .footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-1);
   padding: 0;
   list-style: none;
 }
 
+/* Links: sin subrayado; la línea se dibuja al pasar el mouse */
 .footer ul a {
   display: inline-block;
-  padding-block: var(--espacio-2); /* agranda la zona táctil sin cambiar el diseño */
+  padding-block: var(--espacio-2); /* zona táctil más grande */
+  text-decoration: none;
+  color: var(--color-fondo);
+  background: linear-gradient(currentColor, currentColor) no-repeat left 80% / 0 1px;
+  transition: background-size 0.5s var(--curva), color 0.3s var(--curva);
+}
+
+.footer ul a:hover {
+  color: var(--color-claro-sobre-oscuro);
+  background-size: 100% 1px;
+}
+
+/* El contorno de foco dorado oscuro no se ve sobre fondo oscuro: lo aclaramos */
+.footer :focus-visible {
+  outline-color: var(--color-claro-sobre-oscuro);
 }
 
 .footer address {
   font-style: normal; /* el navegador pone <address> en cursiva por defecto */
+  line-height: 1.9;
+  color: var(--color-suave-sobre-oscuro);
 }
 
-.footer .aviso {
-  padding-top: var(--espacio-6);
-  border-top: 1px solid rgb(251 243 228 / 0.15);
+.footer-inferior {
+  display: grid;
+  gap: var(--espacio-4);
+  padding-top: var(--espacio-8);
   font-size: 0.8125rem;
   color: var(--color-suave-sobre-oscuro);
 }
 
 .footer small {
-  font-size: 0.8125rem;
-  color: var(--color-suave-sobre-oscuro);
+  font-size: inherit;
 }
 
 @media (min-width: 56.25rem) {
-  /* grid-template-areas: el layout se "dibuja" con nombres */
   .footer {
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-template-areas:
-      "marca     menu  redes"
-      "direccion menu  redes"
-      "aviso     aviso aviso"
-      "copy      copy  copy";
-    column-gap: var(--espacio-12);
-    padding-inline: var(--espacio-8);
-    padding-bottom: var(--espacio-8);
+    padding-bottom: var(--espacio-12);
   }
 
-  .footer .marca       { grid-area: marca; }
-  .footer nav          { grid-area: menu; }
-  .footer .redes       { grid-area: redes; }
-  .footer address      { grid-area: direccion; }
-  .footer .aviso       { grid-area: aviso; }
-  .footer > p:last-child { grid-area: copy; }
+  /* La marca ocupa el doble que cada columna */
+  .footer-superior {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
 
-  /* en desktop las listas del footer van en columna */
-  .footer nav ul,
-  .footer .redes {
-    flex-direction: column;
+  .footer-marca,
+  .footer-columna:last-child {
+    grid-column: auto;
+  }
+
+  /* Aviso a la izquierda, copyright a la derecha */
+  .footer-inferior {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--espacio-12);
   }
 }
 
@@ -478,5 +604,1157 @@ a:hover {
 
   .whatsapp-flotante:hover {
     transform: scale(1.08);
+  }
+}
+
+
+/* =============================================================
+   SECCIONES DEL MAIN
+   ============================================================= */
+
+/* 10. HERO -------------------------------------------------------
+   Celular: texto arriba (el botón de WhatsApp se ve sin scrollear) y el arco abajo.
+   Desktop: composición asimétrica, texto a la izquierda y arco a la derecha. */
+.hero {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-16);
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding: var(--espacio-12) var(--margen-x) var(--seccion-y);
+  overflow: hidden; /* el loto de fondo no genera scroll horizontal */
+  isolation: isolate; /* crea un contexto propio: el z-index:-1 del loto queda dentro del hero */
+}
+
+/* Loto gigante de fondo, casi transparente: la firma del logo, en grande.
+   Es un pseudo-elemento: decoración pura, sin HTML extra. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  left: -12%;
+  width: min(42rem, 120%);
+  aspect-ratio: 180 / 106; /* misma proporción que el viewBox del isotipo */
+  background: url("../assets/logo/isotipo.svg") no-repeat center / contain;
+  opacity: 0.07;
+}
+
+.hero-texto {
+  align-self: center;
+}
+
+.hero h1 {
+  margin-bottom: var(--espacio-8);
+}
+
+.hero-bajada {
+  max-width: 34ch;
+  margin-bottom: var(--espacio-12);
+  font-size: var(--texto-lg);
+  color: var(--color-texto-suave);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+/* Celular: los dos botones a todo el ancho, uno debajo del otro.
+   Un bloque parejo se ve más prolijo que dos botones de distinto largo. */
+.hero-acciones .boton {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 36rem) {
+  .hero-acciones .boton {
+    flex: 0 0 auto;
+  }
+}
+
+/* El arco */
+.hero-visual {
+  position: relative;
+  width: min(85%, 30rem);
+  justify-self: center;
+}
+
+/* Marco dorado desfasado: misma forma que el arco, corrido hacia abajo a la izquierda.
+   Da profundidad sin sombras: dos planos superpuestos. */
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem 1.25rem -1.25rem -1.25rem;
+  border: 1px solid var(--color-dorado);
+  border-radius: 999px 999px 0 0;
+}
+
+/* border-radius enorme solo arriba: el navegador lo achica a la mitad del ancho,
+   y eso da un semicírculo perfecto en cualquier tamaño. */
+.hero-imagen {
+  position: relative; /* queda por encima del marco */
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+  filter: var(--filtro-foto);
+}
+
+/* "Tandil · Buenos Aires" vertical, al costado del arco: detalle de revista */
+.hero-lugar {
+  position: absolute;
+  bottom: 0;
+  right: -2.25rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* que se lea de abajo hacia arriba */
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+@media (min-width: 56.25rem) {
+  .hero {
+    /* 7 columnas para el texto, 5 para el arco: asimétrico a propósito.
+       Una grilla 50/50 se ve estática; el desequilibrio genera movimiento. */
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: var(--espacio-16);
+    min-height: calc(100svh - 5rem); /* casi toda la pantalla, sin el header */
+    padding-top: var(--espacio-16);
+  }
+
+  .hero::before {
+    top: 50%;
+    left: -8rem;
+    width: 46rem;
+    translate: 0 -50%;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 33rem;
+    justify-self: end;
+  }
+}
+
+/* Línea de modalidades: reemplaza a una sección entera.
+   Celular: en columna, con un rombito dorado delante de cada una.
+   (En fila, el rombo podía quedar colgando al principio del segundo renglón,
+   y CSS no puede saber dónde se corta una línea.)
+   Desde 576px: en fila, con el rombo solo ENTRE elementos. */
+.hero-modalidades {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin-top: var(--espacio-12);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.hero-modalidades li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.hero-modalidades li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-dorado);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 36rem) {
+  .hero-modalidades {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-modalidades li:first-child::before {
+    display: none;
+  }
+}
+
+
+/* 11. COMPONENTES COMPARTIDOS ---------------------------------- */
+
+/* Link con flecha: la alternativa liviana al botón secundario.
+   Regla del sitio: UN botón por sección (la acción principal) y el resto, links.
+   La línea de abajo se "dibuja" de izquierda a derecha al pasar el mouse:
+   es un degradé de 1px de alto cuyo ancho (background-size) pasa de 0 a 100%. */
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 2.75rem;
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-acento);
+  background: linear-gradient(currentColor, currentColor) no-repeat left 75% / 0 1px;
+  transition: background-size 0.5s var(--curva);
+}
+
+.enlace-flecha::after {
+  content: "→";
+  content: "→" / "";
+  letter-spacing: 0;
+  transition: transform 0.4s var(--curva);
+}
+
+.enlace-flecha:hover {
+  background-size: 100% 1px;
+}
+
+.enlace-flecha:hover::after {
+  transform: translateX(0.3rem);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4) var(--espacio-8);
+}
+
+
+/* 12. CINTA DE TERAPIAS -----------------------------------------
+   Dos listas iguales una al lado de la otra. JS las corre hacia la izquierda
+   según el scroll; cuando la primera salió entera, el desplazamiento vuelve a 0
+   y como la segunda es idéntica, el salto no se nota: loop infinito. */
+.cinta {
+  display: flex;
+  overflow: hidden;
+  padding-block: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
+  border-block: 1px solid rgb(166 134 96 / 0.3);
+}
+
+.cinta-lista {
+  display: flex;
+  flex: none; /* no se achica: cada lista mide lo que mide su contenido */
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding: 0 clamp(1.5rem, 1rem + 2vw, 3rem) 0 0; /* = gap: así el empalme queda parejo */
+  list-style: none;
+  transform: translateX(var(--desplazamiento, 0px));
+  will-change: transform; /* avisa al navegador que esto se va a mover: lo optimiza */
+}
+
+.cinta-lista li {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+/* Ritmo editorial: una recta, una cursiva dorada */
+.cinta-lista li:nth-child(even) {
+  font-style: italic;
+  color: var(--color-acento);
+}
+
+.cinta-lista li::after {
+  content: "✦";
+  content: "✦" / "";
+  font-size: 0.4em;
+  font-style: normal;
+  color: var(--color-dorado);
+}
+
+
+/* 13. CONSTELACIONES: SECCIÓN CACAO ------------------------------
+   El único fondo oscuro del main: rompe la monotonía del crema
+   y le da jerarquía a la terapia más elegida. */
+.constelaciones {
+  display: grid;
+  gap: var(--espacio-12);
+  /* padding lateral "inteligente": en pantallas anchas centra el contenido en
+     --ancho-max, pero el fondo cacao sigue ocupando todo el ancho */
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+  background-color: var(--color-cacao);
+  color: var(--color-fondo);
+}
+
+.constelaciones h2 {
+  margin-bottom: var(--espacio-6);
+  color: var(--color-fondo);
+}
+
+.constelaciones h2 em,
+.constelaciones .etiqueta,
+.constelaciones .enlace-flecha {
+  color: var(--color-claro-sobre-oscuro);
+}
+
+.constelaciones .etiqueta::before {
+  background-color: var(--color-claro-sobre-oscuro);
+}
+
+.constelaciones-texto > p:not(.etiqueta) {
+  max-width: 32ch;
+  margin-bottom: var(--espacio-12);
+  font-size: var(--texto-lg);
+  color: var(--color-suave-sobre-oscuro);
+}
+
+/* Sobre cacao, el botón se invierte: fondo dorado claro y texto cacao (8.5:1) */
+.constelaciones .boton-principal {
+  background-color: var(--color-claro-sobre-oscuro);
+  border-color: var(--color-claro-sobre-oscuro);
+  color: var(--color-cacao);
+}
+
+.constelaciones .boton-principal:hover {
+  background-color: var(--color-fondo);
+  border-color: var(--color-fondo);
+  color: var(--color-cacao);
+}
+
+.constelaciones :focus-visible {
+  outline-color: var(--color-claro-sobre-oscuro);
+}
+
+/* Foto CIRCULAR: el recorte coincide con el disco donde están los muñecos,
+   así desaparece el fondo turquesa de la mesa. El círculo es la forma de la
+   "ronda" (la idea de sistema) y no repite el arco del hero. */
+.constelaciones-visual {
+  position: relative;
+  width: min(80%, 26rem);
+  justify-self: center;
+}
+
+/* Anillo exterior fino, como una órbita alrededor de la foto */
+.constelaciones-visual::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+  border: 1px solid rgb(217 188 140 / 0.3);
+  border-radius: 50%;
+}
+
+.constelaciones-visual img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: var(--filtro-foto);
+  /* Borde difuminado: la máscara es opaca en el centro y transparente en el borde.
+     La foto "se funde" con el cacao en el último tramo del círculo, y ahí
+     desaparecen los restos del fondo turquesa que asoman detrás de las cabezas.
+     closest-side: el 100% del degradé coincide con el borde del círculo. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+
+@media (min-width: 56.25rem) {
+  .constelaciones {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: var(--espacio-24);
+  }
+}
+
+
+/* 14. TERAPIAS: ÍNDICE DESPLEGABLE --------------------------------
+   Filas finas separadas por líneas, como el índice de una revista.
+   Cerradas muestran solo número y nombre; el detalle aparece si se pide. */
+.terapias {
+  display: grid;
+  gap: var(--espacio-12);
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+}
+
+.terapias h2 {
+  margin-bottom: var(--espacio-6);
+}
+
+.indice {
+  border-top: 1px solid rgb(166 134 96 / 0.4);
+}
+
+.indice-item {
+  border-bottom: 1px solid rgb(166 134 96 / 0.4);
+}
+
+.indice-item summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-6);
+  padding-block: var(--espacio-6);
+  list-style: none; /* saca el triángulo por defecto (Firefox / Chrome) */
+  cursor: pointer;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  transition: color 0.4s var(--curva), padding-left 0.5s var(--curva);
+}
+
+.indice-item summary::-webkit-details-marker {
+  display: none; /* saca el triángulo por defecto (Safari) */
+}
+
+/* Número en cursiva dorada: mismo lenguaje que la palabra destacada de los títulos */
+.indice-numero {
+  min-width: 2.5ch;
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--color-acento);
+}
+
+/* Un "+" que gira 45° y se convierte en "×" al abrir */
+.indice-item summary::after {
+  content: "+";
+  content: "+" / "";
+  margin-left: auto;
+  font-family: var(--fuente-texto);
+  font-size: 0.75em;
+  font-weight: 300;
+  color: var(--color-acento);
+  transition: transform 0.5s var(--curva);
+}
+
+.indice-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+/* Al pasar el mouse, la fila se corre apenas a la derecha: invita a tocarla */
+.indice-item summary:hover {
+  padding-left: var(--espacio-2);
+  color: var(--color-acento);
+}
+
+.indice-contenido {
+  padding: 0 0 var(--espacio-8) calc(2.5ch * 0.55 + var(--espacio-6));
+}
+
+.indice-contenido p {
+  margin-bottom: var(--espacio-2);
+  color: var(--color-texto-suave);
+}
+
+/* Animación de apertura, en dos capas:
+   1) En TODOS los navegadores: el contenido aparece con un fundido. */
+.indice-item[open] .indice-contenido {
+  animation: aparecer 0.6s var(--curva);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* 2) Donde se soporta (Chrome/Edge modernos): además, el panel se despliega suave.
+   interpolate-size permite animar hacia height:auto, algo que CSS no podía hacer.
+   @supports: si el navegador no lo entiende, ignora todo el bloque. */
+@supports (interpolate-size: allow-keywords) {
+  .indice-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .indice-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.5s var(--curva), content-visibility 0.5s allow-discrete;
+  }
+
+  .indice-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .terapias {
+    grid-template-columns: 4fr 7fr;
+    gap: var(--espacio-24);
+    align-items: start;
+  }
+
+  /* El título queda "pegado" mientras se recorre el índice */
+  .terapias-intro {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+
+/* 15. VIVIANA ------------------------------------------------------
+   Fondo arena: alterna con el crema y marca un cambio de tema. */
+.viviana {
+  display: grid;
+  gap: var(--espacio-16);
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+  background-color: var(--color-arena);
+}
+
+/* Bloque desfasado detrás de la foto (sombra sólida, sin desenfoque):
+   tercera variante del "marco", ahora lleno en lugar de línea */
+.viviana-imagen {
+  width: min(85%, 26rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  justify-self: center;
+  filter: var(--filtro-foto);
+  box-shadow: -1.25rem 1.25rem 0 rgb(166 134 96 / 0.2);
+}
+
+.viviana h2 {
+  margin-bottom: var(--espacio-8);
+}
+
+/* La cita: la voz de Viviana en cursiva grande. Es el centro de la sección. */
+.cita {
+  max-width: 22ch;
+  margin-bottom: var(--espacio-12);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--color-texto);
+}
+
+.viviana-enlaces {
+  display: grid;
+  gap: var(--espacio-1);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56.25rem) {
+  .viviana {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: var(--espacio-24);
+  }
+
+  .viviana-imagen {
+    width: 100%;
+    max-width: 28rem;
+    justify-self: end;
+  }
+}
+
+
+/* 16. VIDEOS DE YOUTUBE ----------------------------------------------
+   Encabezado CENTRADO: el resto de las secciones van a la izquierda;
+   centrar esta cambia el ritmo de la página justo antes del cierre. */
+.videos {
+  padding: var(--seccion-y) max(var(--margen-x), (100% - var(--ancho-max)) / 2);
+}
+
+.videos-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--espacio-16);
+  text-align: center;
+}
+
+/* La etiqueta centrada lleva línea a los dos lados */
+.videos-intro .etiqueta::after {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado);
+}
+
+.videos-icono {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--espacio-6);
+  border: 1px solid rgb(166 134 96 / 0.5);
+  border-radius: 50%;
+  color: var(--color-texto);
+}
+
+.videos-icono svg,
+.canal-icono svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+}
+
+.videos-intro h2 {
+  margin-bottom: var(--espacio-4);
+}
+
+.videos-bajada {
+  color: var(--color-texto-suave);
+}
+
+/* Celular: CARRUSEL horizontal con scroll-snap.
+   Cada tarjeta ocupa el 82%: el borde de la siguiente asoma y avisa que hay más.
+   scroll-snap: al soltar el dedo, la tarjeta se "acomoda" sola. Puro CSS. */
+.videos-lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: var(--espacio-4);
+  margin-inline: calc(var(--margen-x) * -1); /* el carrusel llega a los bordes de la pantalla */
+  padding: 0 var(--margen-x) var(--espacio-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margen-x);
+  scrollbar-width: none; /* oculta la barra de scroll (Firefox) */
+}
+
+.videos-lista::-webkit-scrollbar {
+  display: none; /* oculta la barra de scroll (Chrome / Safari) */
+}
+
+.videos-lista li {
+  scroll-snap-align: start;
+}
+
+.video {
+  display: block;
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.video-miniatura {
+  position: relative;
+  display: block;
+  overflow: hidden; /* el zoom de la imagen no se sale del recuadro */
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-cacao);
+}
+
+/* hqdefault viene en 4:3 con franjas negras: object-fit cover en 16:9 las recorta */
+.video-miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--filtro-foto);
+  transition: transform 1.2s var(--curva);
+}
+
+/* Botón de play: círculo fino con un triángulo dibujado con clip-path.
+   Va en la esquina inferior izquierda y no en el centro: en las miniaturas de
+   Viviana la figura meditando está justo en el medio, y el botón la tapaba. */
+.video-play {
+  position: absolute;
+  left: var(--espacio-4);
+  bottom: var(--espacio-4);
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgb(251 243 228 / 0.85);
+  border-radius: 50%;
+  background-color: rgb(43 35 29 / 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.4s var(--curva), transform 0.6s var(--curva);
+}
+
+.video-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.9rem;
+  height: 1.05rem;
+  translate: 0.12rem 0; /* un triángulo centrado "se ve" corrido: lo compensamos */
+  background-color: var(--color-fondo);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.video:hover .video-miniatura img {
+  transform: scale(1.05);
+}
+
+.video:hover .video-play {
+  background-color: var(--color-acento);
+  transform: scale(1.08);
+}
+
+.video-titulo {
+  display: block;
+  margin-top: var(--espacio-4);
+  font-family: var(--fuente-titulos);
+  font-size: var(--titulo-3);
+  line-height: 1.2;
+  transition: color 0.4s var(--curva);
+}
+
+.video:hover .video-titulo {
+  color: var(--color-acento);
+}
+
+/* Cuando el JS ya cargó el reproductor */
+.video-reproductor {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Tarjeta del canal: una fila con borde fino, toda clickeable */
+.canal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4) var(--espacio-6);
+  margin-top: var(--espacio-12);
+  padding: var(--espacio-6) clamp(1.25rem, 0.5rem + 2.5vw, 2rem);
+  border: 1px solid rgb(166 134 96 / 0.4);
+  text-decoration: none;
+  color: var(--color-texto);
+  transition: background-color 0.4s var(--curva), border-color 0.4s var(--curva);
+}
+
+.canal:hover {
+  background-color: var(--color-marfil);
+  border-color: var(--color-dorado);
+  color: var(--color-texto);
+}
+
+.canal-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+.canal-texto {
+  display: grid;
+  flex: 1;
+  min-width: 11rem;
+}
+
+.canal-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); /* en celular entra en un renglón */
+  line-height: 1.2;
+}
+
+.canal-usuario {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* "Suscribirme →": mismo lenguaje que los links con flecha */
+.canal-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.canal-accion::after {
+  content: "→";
+  content: "→" / "";
+  letter-spacing: 0;
+  transition: transform 0.4s var(--curva);
+}
+
+.canal:hover .canal-accion::after {
+  transform: translateX(0.3rem);
+}
+
+/* Desktop: un video grande (el último) y dos chicos apilados al costado */
+@media (min-width: 56.25rem) {
+  .videos-lista {
+    grid-auto-flow: row;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--espacio-8) var(--espacio-8);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .videos-lista li:first-child {
+    grid-row: span 2;
+  }
+
+  /* Un escalón por debajo del h2 de la sección: no compiten */
+  .videos-lista li:first-child .video-titulo {
+    font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  .videos-lista li:not(:first-child) .video-titulo {
+    font-size: 1.375rem;
+  }
+
+  .videos-lista li:first-child .video-play {
+    left: var(--espacio-6);
+    bottom: var(--espacio-6);
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+}
+
+
+/* 17. CIERRE ------------------------------------------------------
+   Centrado, con el loto gigante de fondo: cierra la página con el mismo
+   motivo con el que abre el hero (como los dos extremos de un libro). */
+.cierre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--seccion-y) var(--margen-x);
+  background-color: var(--color-marfil);
+  text-align: center;
+}
+
+.cierre::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(48rem, 140%);
+  aspect-ratio: 180 / 106;
+  translate: -50% -50%;
+  background: url("../assets/logo/isotipo.svg") no-repeat center / contain;
+  opacity: 0.08;
+}
+
+.cierre .etiqueta::after {
+  content: "";
+  flex: none;
+  width: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  height: 1px;
+  background-color: var(--color-dorado);
+}
+
+.cierre h2 {
+  margin-bottom: var(--espacio-12);
+}
+
+/* Pasos con contador de CSS: los números (01, 02, 03) los genera el navegador */
+.pasos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+  margin-bottom: var(--espacio-12);
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.pasos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-1);
+  counter-increment: paso;
+  color: var(--color-texto-suave);
+}
+
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+@media (min-width: 48rem) {
+  .pasos {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  /* Línea vertical fina entre paso y paso */
+  .pasos li {
+    padding-inline: var(--espacio-8);
+  }
+
+  .pasos li + li {
+    border-left: 1px solid rgb(166 134 96 / 0.4);
+  }
+}
+
+
+/* 18. PORTADA DE BIENVENIDA -----------------------------------------
+   Primera pantalla: el loto se dibuja en dorado, lo recorre un brillo y
+   aparecen destellos. Al scrollear, JS actualiza --progreso (de 0 a 1):
+   el loto crece, sube más lento que la página (profundidad) y se desvanece. */
+.portada {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh; /* svh: alto real visible en celular (sin contar la barra del navegador) */
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--color-marfil), var(--color-fondo) 70%);
+}
+
+/* Si ya se vio en esta visita, no se muestra */
+.portada-vista .portada {
+  display: none;
+}
+
+.portada-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* El scroll la agranda, la baja un poco (va más lento que la página) y la apaga */
+  transform: translateY(calc(var(--progreso, 0) * 25vh)) scale(calc(1 + var(--progreso, 0) * 0.35));
+  opacity: calc(1 - var(--progreso, 0) * 1.6);
+}
+
+.portada-loto {
+  position: relative;
+  width: clamp(12rem, 8rem + 20vw, 20rem);
+  aspect-ratio: 180 / 106;
+  margin-bottom: var(--espacio-8);
+}
+
+.portada-loto svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Sin JS: el loto se ve completo, igual que el isotipo */
+.portada-loto path {
+  fill: var(--color-fondo);
+  stroke: var(--color-dorado);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* Halo dorado detrás del loto, que "respira" */
+.portada-loto::before {
+  content: "";
+  position: absolute;
+  inset: -45% -20%;
+  /* Dorado CLARO y cálido: un dorado oscuro con transparencia sobre crema se veía gris, como una sombra */
+  background: radial-gradient(closest-side, rgb(240 214 160 / 0.55), rgb(250 232 196 / 0.25) 60%, transparent);
+  animation: respirar 5s ease-in-out infinite alternate;
+}
+
+/* El BRILLO: una franja de luz dorada que cruza el loto.
+   mask-image con el mismo isotipo: la franja solo se ve DENTRO de la forma del loto. */
+.portada-loto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    transparent 35%,
+    rgb(201 168 118 / 0.85) 46%,
+    rgb(255 246 225 / 0.95) 50%,
+    rgb(201 168 118 / 0.85) 54%,
+    transparent 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  -webkit-mask: url("../assets/logo/isotipo.svg") center / contain no-repeat;
+  mask: url("../assets/logo/isotipo.svg") center / contain no-repeat;
+}
+
+.destello {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--color-dorado);
+  /* estrella de 4 puntas dibujada con clip-path */
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+
+.portada-nombre {
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  margin-right: -0.22em; /* compensa el espaciado de la última letra: centrado óptico */
+}
+
+.portada-bajada {
+  margin-top: var(--espacio-4);
+  margin-right: -0.42em;
+  font-size: var(--texto-xs);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* "Deslizá para entrar" con una línea que baja, invitando a scrollear */
+.portada-indicacion {
+  position: absolute;
+  bottom: var(--espacio-8);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  opacity: calc(1 - var(--progreso, 0) * 4);
+}
+
+.portada-indicacion::after {
+  content: "";
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(var(--color-dorado), transparent);
+}
+
+/* --- Animaciones: solo con JS y si la persona no pidió reducir el movimiento --- */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1) Cada pétalo se DIBUJA: el trazo empieza "oculto" (dashoffset 1 = todo el largo)
+        y se revela. Escalonado con --i. Después se rellena. */
+  .js .portada-loto path {
+    fill: transparent;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      dibujar 1.8s var(--curva) forwards,
+      rellenar 1s ease forwards;
+    animation-delay:
+      calc(0.2s + var(--i) * 0.12s),
+      calc(1.5s + var(--i) * 0.06s);
+  }
+
+  /* 2) El brillo cruza el loto al terminar de dibujarse, y se repite cada tanto */
+  .js .portada-loto::after {
+    animation: brillo 7s ease-in-out 2.1s infinite;
+  }
+
+  /* 3) Los destellos titilan, cada uno a su ritmo */
+  .js .destello {
+    animation: titilar 4s ease-in-out infinite;
+    animation-delay: calc(2s + var(--d));
+  }
+
+  /* 4) Nombre, bajada e indicación aparecen después del loto */
+  .js .portada-nombre,
+  .js .portada-bajada {
+    animation: aparecer 1.4s var(--curva) both;
+    animation-delay: 1.3s;
+  }
+
+  .js .portada-bajada {
+    animation-delay: 1.6s;
+  }
+
+  .js .portada-indicacion {
+    animation: aparecer-suave 1.2s ease both 2.6s;
+  }
+
+  .js .portada-indicacion::after {
+    animation: bajar 2.4s ease-in-out infinite 3s;
+    transform-origin: top;
+  }
+}
+
+/* Con "reducir movimiento": nada se mueve con el scroll */
+@media (prefers-reduced-motion: reduce) {
+  .portada-contenido,
+  .portada-indicacion {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rellenar {
+  to { fill: var(--color-fondo); }
+}
+
+@keyframes brillo {
+  0%   { background-position: 150% 0; }
+  35%  { background-position: -50% 0; }
+  100% { background-position: -50% 0; } /* el resto del ciclo, en pausa */
+}
+
+@keyframes titilar {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50%      { opacity: 0.9; transform: scale(1) rotate(45deg); }
+}
+
+@keyframes respirar {
+  from { opacity: 0.55; transform: scale(0.94); }
+  to   { opacity: 1;    transform: scale(1.06); }
+}
+
+@keyframes aparecer-suave {
+  from { opacity: 0; }
+}
+
+@keyframes bajar {
+  0%   { transform: scaleY(0); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+
+/* 19. APARICIÓN AL SCROLLEAR -------------------------------------------
+   JS agrega la clase .revelado cuando el elemento entra en pantalla.
+   - Por defecto: fundido + sube 2rem.
+   - data-revelar="imagen": se descubre como una cortina, de abajo hacia arriba.
+   - --retraso (0, 1, 2...): escalona elementos de un mismo grupo, 120 ms cada uno.
+   Todo depende de .js: sin JavaScript, el contenido se ve normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revelar] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 1s var(--curva),
+      transform 1.2s var(--curva);
+    transition-delay: calc(var(--retraso, 0) * 120ms);
+  }
+
+  .js [data-revelar="imagen"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0 0 0); /* recortada por completo desde arriba */
+    transition: clip-path 1.6s var(--curva);
+    transition-delay: calc(var(--retraso, 0) * 120ms);
+  }
+
+  .js [data-revelar].revelado {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-revelar="imagen"].revelado {
+    clip-path: inset(-10%); /* un poco más grande que la imagen: no corta el anillo ni la sombra */
   }
 }
