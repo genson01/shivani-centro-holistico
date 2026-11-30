@@ -132,10 +132,14 @@ iniciarPortada();
 function iniciarRevelado() {
   const elementos = document.querySelectorAll('[data-revelar]');
 
+  // Qué elemento revelar cuando "el observado" entra en pantalla.
+  // Normalmente es el mismo; para las imágenes, es la sección que las contiene.
+  const aRevelar = new Map();
+
   const observador = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (entrada.isIntersecting) {
-        entrada.target.classList.add('revelado');
+        aRevelar.get(entrada.target).forEach((el) => el.classList.add('revelado'));
         observador.unobserve(entrada.target);
       }
     });
@@ -144,7 +148,21 @@ function iniciarRevelado() {
     rootMargin: '0px 0px -8% 0px',   // un poco antes del borde inferior: se ve "entrar"
   });
 
-  elementos.forEach((elemento) => observador.observe(elemento));
+  elementos.forEach((elemento) => {
+    // OJO: las imágenes con efecto cortina empiezan recortadas al 100% con clip-path,
+    // y el navegador descuenta lo recortado al medir cuánto se ve: para él tienen 0%
+    // visible y NUNCA se revelarían. Por eso observamos la sección que las contiene,
+    // que no está recortada, y cuando entra en pantalla revelamos la imagen.
+    const observado = elemento.dataset.revelar === 'imagen'
+      ? elemento.closest('section') || elemento.parentElement
+      : elemento;
+
+    if (!aRevelar.has(observado)) {
+      aRevelar.set(observado, []);
+      observador.observe(observado);
+    }
+    aRevelar.get(observado).push(elemento);
+  });
 }
 
 iniciarRevelado();

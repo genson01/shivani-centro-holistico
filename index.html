@@ -37,13 +37,19 @@
 
   <!-- Script mínimo EN LÍNEA: corre antes de pintar la página, así no hay parpadeo.
        1) Marca que hay JS: recién ahí el CSS oculta lo que se va a animar.
-       2) Si la bienvenida ya se vio en esta visita, la saltea.
+       2) Si la bienvenida ya se vio en esta visita, la saltea... salvo que la persona
+          haya RECARGADO la página: ahí la vuelve a mostrar. (sessionStorage sobrevive
+          a las recargas, así que hay que distinguir "recargó" de "volvió navegando".)
        3) Red de seguridad: si main.js no carga en 3 s, saca la clase "js"
           y todo se muestra. El contenido nunca puede quedar invisible. -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (sessionStorage.getItem('portada-vista')) document.documentElement.classList.add('portada-vista');
+      var navegacion = performance.getEntriesByType('navigation')[0];
+      var recargo = navegacion && navegacion.type === 'reload';
+      if (!recargo && sessionStorage.getItem('portada-vista')) {
+        document.documentElement.classList.add('portada-vista');
+      }
     } catch (e) {}
     setTimeout(function () {
       if (!window.shivaniListo) document.documentElement.classList.remove('js');
