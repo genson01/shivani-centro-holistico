@@ -363,8 +363,9 @@ a:hover {
 .header nav ul {
   display: flex;
   flex-wrap: wrap; /* red de seguridad: en pantallas muy angostas (320px) pasa a 2 renglones en vez de cortarse */
-  justify-content: space-between;
-  column-gap: var(--espacio-3);
+  /* Con 2 ítems, space-between los mandaba a los extremos con un hueco en el medio:
+     agrupados a la izquierda quedan alineados con el logo */
+  column-gap: var(--espacio-8);
   padding: 0;
   list-style: none;
 }
