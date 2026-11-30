@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Formaciones y trayectoria | Shivani Centro Holístico</title>
+  <meta name="description" content="Más de 10 años de formación en terapias holísticas y espirituales. Cursos con certificado del centro y talleres grupales, en Tandil y online.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Shivani Centro Holístico">
+  <meta property="og:title" content="Formaciones y trayectoria | Shivani Centro Holístico">
+  <meta property="og:description" content="Más de 10 años de formación. Cursos con certificado y talleres grupales, en Tandil y online.">
+
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#FBF3E4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&text=SHIVANshivan&display=swap">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Igual que en el inicio, pero sin la bienvenida (esta página no tiene portada):
+       marca que hay JS y, si main.js no carga en 3 s, muestra todo igual. -->
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.shivaniListo) document.documentElement.classList.remove('js');
+    }, 3000);
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="header">
+    <a class="marca" href="index.html">
+      <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
+      <span class="marca-nombre">Shivani</span>
+      <span class="marca-bajada">Centro Holístico</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="terapias.html">Terapias</a></li>
+        <li><a href="formaciones.html" aria-current="page">Formaciones</a></li>
+      </ul>
+    </nav>
+
+    <a class="boton boton-header" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+      Pedir turno
+    </a>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <!-- 1. ENCABEZADO -->
+    <section class="encabezado" aria-labelledby="encabezado-titulo">
+      <hgroup>
+        <p class="etiqueta" data-revelar>Formaciones</p>
+        <h1 id="encabezado-titulo" data-revelar style="--retraso: 1">Un camino de <em>estudio</em> y práctica</h1>
+      </hgroup>
+      <!-- TEXTO PROVISORIO: lo revisa Viviana -->
+      <p class="encabezado-bajada" data-revelar style="--retraso: 2">
+        Diez años formándome en terapias holísticas y espirituales.
+        Hoy acompaño personas y comparto lo aprendido.
+      </p>
+    </section>
+
+    <!-- 2. TRAYECTORIA: mural → relato (slide) → diplomas.
+         id="trayectoria": el link del inicio ("Mi trayectoria y formaciones") apunta acá. -->
+    <section class="trayectoria" id="trayectoria" aria-labelledby="relato-titulo">
+      <figure class="trayectoria-mural" data-revelar="imagen">
+        <img src="assets/img/mural-certificados-800.jpg"
+             srcset="assets/img/mural-certificados-800.jpg 800w,
+                     assets/img/mural-certificados-1400.jpg 1400w"
+             sizes="(min-width: 64rem) 52rem, 92vw"
+             width="1400" height="1094"
+             alt="Pared del consultorio con diez certificados enmarcados de Reiki, Registros Akáshicos, PNL y terapias holísticas, junto a un tambor y un palo de lluvia">
+      </figure>
+
+      <!-- EL RELATO
+           Sin JS: es una fila de capítulos que se desliza con el dedo o el trackpad
+           (scroll-snap hace que cada capítulo "encaje" al soltar).
+           Con JS: se suman flechas, la línea de tiempo y el teclado. -->
+      <div class="relato" role="region" aria-roledescription="carrusel" aria-labelledby="relato-titulo">
+        <div class="relato-cabecera">
+          <div>
+            <p class="etiqueta">Mi historia</p>
+            <h2 id="relato-titulo">Diez años de <em>camino</em></h2>
+          </div>
+          <!-- hidden: sin JS estos botones no harían nada, así que ni se muestran -->
+          <div class="relato-flechas" hidden>
+            <button class="relato-flecha" type="button" data-direccion="-1" aria-label="Capítulo anterior">
+              <span aria-hidden="true">←</span>
+            </button>
+            <p class="relato-contador" aria-live="polite"><span class="relato-actual">01</span> / 05</p>
+            <button class="relato-flecha" type="button" data-direccion="1" aria-label="Capítulo siguiente">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TEXTOS PROVISORIOS: los revisa Viviana. Los datos (+10, 6, +500) son los confirmados. -->
+        <ol class="relato-pista" tabindex="0" aria-label="Capítulos">
+          <li class="capitulo" aria-label="1 de 5">
+            <p class="capitulo-dato"><span>+10</span> años de formación</p>
+            <h3>El comienzo</h3>
+            <p>
+              Hace más de diez años empecé a formarme en el mundo holístico y espiritual.
+              Lo que nació como una búsqueda personal se fue convirtiendo en mi camino.
+            </p>
+          </li>
+          <li class="capitulo" aria-label="2 de 5">
+            <p class="capitulo-dato"><span>Aprender</span> de muchas fuentes</p>
+            <h3>La formación</h3>
+            <p>
+              Reiki, Registros Akáshicos, hipnosis, PNL, regresiones y terapias holísticas.
+              Cada formación sumó una herramienta distinta para acompañar.
+            </p>
+          </li>
+          <li class="capitulo" aria-label="3 de 5">
+            <p class="capitulo-dato"><span>6</span> años de práctica</p>
+            <h3>Empezar a acompañar</h3>
+            <p>
+              Hace seis años abrí las puertas de Shivani y empecé a acompañar a otras
+              personas, en Tandil y a distancia.
+            </p>
+          </li>
+          <li class="capitulo" aria-label="4 de 5">
+            <p class="capitulo-dato"><span>+500</span> personas acompañadas</p>
+            <h3>Cada historia, única</h3>
+            <p>
+              Más de quinientas personas confiaron en este espacio. Cada proceso es personal,
+              y lo cuido con respeto y total confidencialidad.
+            </p>
+          </li>
+          <li class="capitulo" aria-label="5 de 5">
+            <p class="capitulo-dato"><span>Hoy</span> sigo aprendiendo</p>
+            <h3>Compartir lo aprendido</h3>
+            <p>
+              Sigo estudiando, y desde el centro comparto lo que aprendí en cursos
+              con certificado y talleres grupales.
+            </p>
+            <a class="enlace-flecha" href="#cursos">Ver cursos y talleres</a>
+          </li>
+        </ol>
+
+        <!-- Línea de tiempo: se llena a medida que se avanza. Cada punto lleva a su capítulo. -->
+        <div class="relato-linea" hidden>
+          <div class="relato-progreso"></div>
+          <ol class="relato-hitos">
+            <li><button type="button" data-ir="0"><span>El comienzo</span></button></li>
+            <li><button type="button" data-ir="1"><span>La formación</span></button></li>
+            <li><button type="button" data-ir="2"><span>Acompañar</span></button></li>
+            <li><button type="button" data-ir="3"><span>+500 personas</span></button></li>
+            <li><button type="button" data-ir="4"><span>Hoy</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CURSOS Y TALLERES: acá habla "el centro" (los certificados los emite el centro) -->
+    <section class="cursos" id="cursos" aria-labelledby="cursos-titulo">
+      <figure class="cursos-visual" data-revelar="imagen">
+        <img src="assets/img/diplomas-iatec-480.jpg"
+             srcset="assets/img/diplomas-iatec-480.jpg 480w,
+                     assets/img/diplomas-iatec-800.jpg 800w"
+             sizes="(min-width: 56.25rem) 20rem, 70vw"
+             width="800" height="1890"
+             loading="lazy"
+             alt="Tres diplomas del Instituto Argentino de Terapias Complementarias: Hipnosis y PNL, Hipnosis para el control de la ansiedad e Introspección Regresiva del Alma">
+      </figure>
+
+      <div class="cursos-texto">
+        <p class="etiqueta" data-revelar>Cursos y talleres</p>
+        <h2 id="cursos-titulo" data-revelar style="--retraso: 1">Aprender en <em>el centro</em></h2>
+        <!-- TEXTO PROVISORIO -->
+        <p class="cursos-bajada" data-revelar style="--retraso: 2">
+          Shivani dicta cursos de formación y talleres grupales, presenciales en Tandil y online.
+        </p>
+
+        <ul class="cursos-lista">
+          <li data-revelar style="--retraso: 3">
+            <h3>Cursos con certificado</h3>
+            <!-- PENDIENTE: nombres, duración y modalidad de cada curso -->
+            <p>Formaciones con certificado emitido por el centro, para quienes quieren aprender a acompañar.</p>
+          </li>
+          <li data-revelar style="--retraso: 4">
+            <h3>Talleres grupales</h3>
+            <!-- PENDIENTE: talleres y fechas -->
+            <p>Encuentros para vivir la experiencia en grupo: meditación, energía y autoconocimiento.</p>
+          </li>
+        </ul>
+
+        <a class="boton boton-principal" data-revelar style="--retraso: 5" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20consultar%20por%20los%20pr%C3%B3ximos%20cursos%20y%20talleres." target="_blank" rel="noopener">
+          Consultar próximas fechas
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-superior">
+      <div class="footer-marca">
+        <a class="marca" href="index.html">
+          <img src="assets/logo/isotipo.svg" alt="" width="54" height="32">
+          <span class="marca-nombre">Shivani</span>
+          <span class="marca-bajada">Centro Holístico</span>
+        </a>
+        <p class="footer-frase">Un espacio para volver a vos.</p>
+      </div>
+
+      <nav class="footer-columna" aria-labelledby="footer-navegacion">
+        <h2 class="footer-titulo" id="footer-navegacion">Navegación</h2>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="terapias.html">Terapias</a></li>
+          <li><a href="formaciones.html" aria-current="page">Formaciones</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-columna">
+        <h2 class="footer-titulo">Contacto</h2>
+        <ul class="redes">
+          <li><a href="https://wa.me/5492494467049" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.youtube.com/@vivigenson3229" target="_blank" rel="noopener">YouTube</a></li>
+          <!-- PENDIENTE: usuario de Instagram -->
+        </ul>
+      </div>
+
+      <div class="footer-columna">
+        <h2 class="footer-titulo">Dónde</h2>
+        <address>
+          Presencial en Tandil, Buenos Aires.<br>
+          Online por videollamada.
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-inferior">
+      <p class="aviso">
+        Las terapias holísticas acompañan procesos personales y no reemplazan
+        tratamientos médicos, psicológicos ni psiquiátricos.
+      </p>
+      <p class="copy"><small>© 2026 Shivani Centro Holístico</small></p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/5492494467049?text=Hola%20Viviana!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+</body>
+</html>

@@ -167,5 +167,92 @@ function iniciarRevelado() {
 
 iniciarRevelado();
 
+
+/* RELATO DE LA TRAYECTORIA (formaciones.html) ---------------------
+   La pista ya se desliza sola con CSS (scroll-snap). El JS suma:
+   flechas, contador, línea de tiempo y la penumbra de los capítulos
+   que no se están leyendo. La fuente de verdad es SIEMPRE la posición
+   del scroll: da igual si la persona usó el dedo, el trackpad,
+   las flechas o el teclado, todo se actualiza desde el mismo lugar. */
+function iniciarRelato() {
+  const relato = document.querySelector('.relato');
+  if (!relato) return;
+
+  const pista = relato.querySelector('.relato-pista');
+  const capitulos = [...pista.querySelectorAll('.capitulo')];
+  const flechas = relato.querySelector('.relato-flechas');
+  const linea = relato.querySelector('.relato-linea');
+  const [anterior, siguiente] = flechas.querySelectorAll('.relato-flecha');
+  const contador = relato.querySelector('.relato-actual');
+  const hitos = [...linea.querySelectorAll('[data-ir]')];
+  let actual = -1;
+  let pendiente = false;
+
+  // Recién ahora que sabemos que funcionan, mostramos los controles
+  flechas.hidden = false;
+  linea.hidden = false;
+
+  // Cuánto hay que scrollear para que el capítulo i quede alineado.
+  // offsetLeft no cambia con el scroll: es la posición del capítulo dentro de la pista.
+  const posicion = (i) => capitulos[i].offsetLeft - capitulos[0].offsetLeft;
+
+  function irA(i) {
+    const destino = Math.max(0, Math.min(i, capitulos.length - 1));
+    pista.scrollTo({ left: posicion(destino), behavior: reducirMovimiento ? 'auto' : 'smooth' });
+  }
+
+  function actualizar() {
+    pendiente = false;
+    const scroll = pista.scrollLeft;
+
+    // Avance continuo para la línea (0 a 1): se mueve junto con el dedo
+    const avance = Math.min(Math.max(scroll / posicion(capitulos.length - 1), 0), 1);
+    linea.style.setProperty('--avance', avance.toFixed(3));
+
+    // Capítulo actual: el más cercano a la posición del scroll
+    let i = 0;
+    capitulos.forEach((_, n) => {
+      if (Math.abs(posicion(n) - scroll) < Math.abs(posicion(i) - scroll)) i = n;
+    });
+    if (i === actual) return; // nada cambió: no tocamos el DOM
+    actual = i;
+
+    capitulos.forEach((capitulo, n) => capitulo.classList.toggle('activo', n === i));
+    hitos.forEach((hito, n) => {
+      if (n === i) hito.setAttribute('aria-current', 'step');
+      else hito.removeAttribute('aria-current');
+      hito.classList.toggle('pasado', n < i);
+    });
+    contador.textContent = String(i + 1).padStart(2, '0');
+    anterior.setAttribute('aria-disabled', i === 0);
+    siguiente.setAttribute('aria-disabled', i === capitulos.length - 1);
+  }
+
+  function pedirActualizacion() {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(actualizar);
+    }
+  }
+
+  anterior.addEventListener('click', () => irA(actual - 1));
+  siguiente.addEventListener('click', () => irA(actual + 1));
+  hitos.forEach((hito) => hito.addEventListener('click', () => irA(Number(hito.dataset.ir))));
+
+  // Clic en un capítulo en penumbra: lo trae al frente
+  capitulos.forEach((capitulo, n) => {
+    capitulo.addEventListener('click', (evento) => {
+      if (n !== actual && !evento.target.closest('a')) irA(n);
+    });
+  });
+
+  pista.addEventListener('scroll', pedirActualizacion, { passive: true });
+  // Al girar el celular o cambiar el tamaño de la ventana cambian las posiciones
+  window.addEventListener('resize', pedirActualizacion);
+  actualizar();
+}
+
+iniciarRelato();
+
 // Aviso para la red de seguridad del <head>: el JS cargó bien
 window.shivaniListo = true;
