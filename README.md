@@ -4,7 +4,7 @@ Sitio web de **Shivani Centro Holístico**, el espacio de terapias holísticas d
 
 El objetivo principal del sitio es que la gente **pida turno por WhatsApp**. Después, que conozca el canal de YouTube y la trayectoria de Viviana.
 
-- **Sitio publicado:** _pendiente (GitHub Pages)_
+- **Sitio publicado:** <https://genson01.github.io/shivani-centro-holistico/>
 - **Dominio:** _pendiente: `centroholisticoshivani.com.ar`_
 
 ---
@@ -110,16 +110,31 @@ En `index.html`, sección **6. YOUTUBE**, cada video tiene su ID en **tres** lug
    ```
 
    - `procesar.swift` endereza, recorta, achica y aplica el tono cálido del sitio.
-   - `limpiar_jpeg.py` borra los metadatos que quedan (EXIF, GPS).
+   - `limpiar_jpeg.py` borra los metadatos que quedan (EXIF, GPS, IPTC).
    - Las opciones están explicadas al principio de `procesar.swift`.
 3. Exportá **dos tamaños**, por ejemplo 800 y 1400 de ancho, y usalos con `srcset`, siguiendo las imágenes que ya hay.
-4. Comprobá que no quedó nada:
+4. Comprobá que no quedó nada (revisa todas las fotos del sitio de una vez):
 
    ```bash
-   python3 -c "import sys; d=open(sys.argv[1],'rb').read(); print('TIENE METADATOS' if b'Exif' in d or b'GPS' in d else 'ok')" assets/img/nombre-1200.jpg
+   python3 herramientas/limpiar_jpeg.py --verificar assets/img/*.jpg
    ```
 
+   Tiene que decir `ok` en todas. El chequeo lee solo la cabecera del JPEG, que es donde
+   están los metadatos. Buscar "GPS" en todo el archivo no sirve: da falsos positivos.
+
 5. Escribí un `alt` que describa la foto para quien no la ve.
+
+### Vista previa al compartir el link
+
+La imagen que aparece al mandar el link por WhatsApp es `assets/img/og-shivani.jpg` (1200 × 630 px). Está declarada en el `<head>` de cada página con `og:image`, junto con `og:url` y `canonical`.
+
+Estas etiquetas necesitan la **URL completa**. Si cambia la dirección del sitio (por ejemplo, al conectar el dominio), hay que actualizarlas en las dos páginas:
+
+```bash
+grep -n "genson01.github.io" *.html
+```
+
+WhatsApp guarda la vista previa en caché: después de un cambio, la imagen nueva puede tardar en aparecer en links que ya se compartieron.
 
 ### Animaciones al scrollear
 
@@ -151,9 +166,10 @@ GitHub Pages, publicando desde `main`, carpeta raíz. Cada merge a `main` actual
 
 ## Pendientes
 
-- [ ] Activar GitHub Pages
+- [x] Activar GitHub Pages
+- [x] Vista previa al compartir (`og:image`), con la URL de GitHub Pages
 - [ ] Dominio `centroholisticoshivani.com.ar`: NIC Argentina → DNS en Cloudflare → GitHub Pages
-- [ ] Completar `og:url` y `og:image`, para la vista previa al compartir el link, cuando haya dominio
+- [ ] Cuando haya dominio: actualizar `og:url`, `og:image` y `canonical` (ver "Vista previa al compartir el link")
 - [ ] Usuario de Instagram (footer)
 - [ ] Foto de Viviana para la sección "Hola, soy Viviana"
 - [ ] Textos definitivos (comentarios PROVISORIO)
